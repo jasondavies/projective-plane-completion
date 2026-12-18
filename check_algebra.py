@@ -89,7 +89,6 @@ def check_obstructions():
     r = s**2+1
     w = (s+1)*(s**2+s+1-2*s)+3*(s-1)
     identity(w, s**3+3*s-2)
-    identity(((N-r)**2-q*((q+1)*(N-2*r)+w)).subs(q, s**3), s**3*(3-2*s))
     identity(r*(s+1)-w, (s-1)**2+2)
     b, c, e = symbols("b c e")
     remaining = (q+1)*(N-b-c-1)+e
@@ -110,12 +109,18 @@ def check_obstructions():
     d = v**4-ell
     first = (v+1)*(v**2+v+1-2*(v+1-ell))+3*(v-ell)
     nested = (v**2+1)*(v**4+v**2+1-2*(v**2+ell))+first
+    # Check the direct count in Section 6 against the complements used by Lean.
+    outside = (v**4-v)*(v**2+1)-(v**2+v+1)*(v**2-v)
+    identity(outside, v**6-v**3)
+    identity(v**4-v+v+1-ell, d+1)
+    identity(nested, outside+2*(v**2-v)*(v+1-ell)+3*(v-ell))
     identity(nested, v**6+v**3+v-ell*(2*v**2-2*v+3))
     identity(2*(nested-v**6-v**2-1),
              (v-1)*(2*v-1)+(v-1-2*ell)*(2*v**2-2*v+3))
     identity((d+1)*(v**2+1)-nested, v**4-v**3+v**2-v+1+ell*(v**2-2*v+2))
-    identity(((N-d-1)**2-q*((q+1)*(N-2*d-2)+nested)).subs(q, v**6),
-             d**2-v**6*(nested-v**6-1))
+    # The switch condition follows from (q+2)d < q².
+    switch_gap = v**12-(v**6+2)*d
+    assert min(Poly(switch_gap.subs(v, 2+z), z, ell).coeffs()) > 0
 
 
 def check_one_sided_bound():

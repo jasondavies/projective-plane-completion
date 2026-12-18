@@ -888,6 +888,7 @@ $q+3s-2<(s+1)(s^2+1)$. Now $b=c=s^2=q^{2/3}$ and $e\ge q+2s-2$,
 so \eqref{switch} follows from $s^5(s-1)>2s^2-2s+2$.
 The array exceeds the baseline $(q+1)(N-b-c)$ by at least $2s-2$ marks.
 
+\newpage
 \paragraph{Two nested subplanes.}
 For a prime power $v$ put
 \[
@@ -896,23 +897,40 @@ For a prime power $v$ put
 There is a rectangle-free square of side $N-d$ with all degrees at
 most $q+1$ and more than $(q+1)(N-2d)$ marks that admits no completion.
 
-Indeed, in $\PG(2,v)\subset\PG(2,v^2)\subset\PG(2,q)$ start with a
-set of $v-\ell$ collinear points and one point off their line.
-That line and the joins to the last point give $3(v-\ell)$ incidences. Take its complement in the first plane, then the complement
-of the resulting block in the second. The successive side lengths are
-$v^2+\ell$ and $d+1$. Applying the deletion formula twice gives
+Write $P=\PG(2,v)\subset Q=\PG(2,v^2)\subset\PG(2,q)$.
+Select all $v^4-v$ points and all $v^4-v$ lines of $Q$ outside $P$.
+Each line of $P$ contains $v^2-v$ of the selected points, so the
+selected points and lines have
 \[
- w=q+v^3+v-\ell(2v^2-2v+3)>q+v^2+1
+ (v^4-v)(v^2+1)-(v^2+v+1)(v^2-v)=q-v^3
 \]
-incidences, since $2\ell\le v-1$. Also
-$w<(d+1)(v^2+1)$, so omitting a row of minimum degree leaves $e>q+1$
-incidences. Use \eqref{switch} with $b=c=d$, since $(q+2)d<q^2$.
+mutual incidences.
+
+In $P$ add $v-\ell$ points on a line and one point off it, together
+with the line and the $v-\ell$ joins to the last point. Each added
+point lies on $v^2-v$ selected lines outside $P$. The resulting block
+has side $d+1$ and incidence count
+\[
+\begin{aligned}
+ w&=q-v^3+2(v^2-v)(v+1-\ell)+3(v-\ell)\\
+  &=q+v^3+v-\ell(2v^2-2v+3)>q+v^2+1,
+\end{aligned}
+\]
+since $2\ell\le v-1$. As $w<(d+1)(v^2+1)$, we can omit a row of
+degree at most $v^2$, leaving $e>q+1$ incidences. Use \eqref{switch}
+with $b=c=d$, since $(q+2)d<q^2$.
 
 Do extremal arrays at these sizes always complete? Does completion
 hold for $b=c=o(q^{2/3})$ and $t=o(q)$?
 
+\paragraph{Related work.}
+The companion paper \emph{Zarankiewicz numbers near projective planes
+and bipartite Ramsey bounds} uses these two blocks to show the limits
+of bounding colour classes separately. It also gives a direct proof of
+a special case of Lemma~4 for square arrays with degrees $q$ and $q+1$.
+
 \paragraph{Formal verification.}
-The Lean 4.37.0 companion proves the bounds, the characterisations of
+The Lean 4.37.0 formalisation proves the bounds, the characterisations of
 equality, the uniqueness statements and the counterexamples. It also
 proves the obstruction for $q\equiv6\pmod{36}$ by a character sum.
 The file \texttt{LEAN.md} gives the precise scope and build instructions.
