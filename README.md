@@ -2,7 +2,7 @@
 
 [Jason Davies](mailto:jason@jasondavies.com)
 
-**[Read the paper (PDF)](paper/projective-plane-completion.pdf)** · [LaTeX source](paper/projective-plane-completion.tex) · [Proof guide](PROOFS.md) · [Lean verification](#lean-verification) · [Theorem index](#theorem-index)
+[Hexagon 2612.04037](https://hexagonmath.org/2612.04037) · **[Read the paper (PDF)](paper/projective-plane-completion.pdf)** · [LaTeX source](paper/projective-plane-completion.tex) · [Proof guide](PROOFS.md) · [Lean verification](#lean-verification) · [Theorem index](#theorem-index)
 
 How many marks force a rectangle-free array to come from a projective
 plane? A completion preserves every mark and may fill blank cells, even
