@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Completing rectangle-free arrays to projective planes"
+  description: >-
+    Let N = q²+q+1. A rectangle-free array on m rows and N columns has at most
+    qm+max(m,q²+1) marks for q ≥ 2 and 1 ≤ m ≤ N. This answers Question 3.13 of Damásdi,
+    Héger and Szőnyi. Above qm+q²+1 marks there is a unique completion to a projective
+    plane. Below q² rows we characterise equality for m ≥ 2 by the existence of a
+    subplane. With b rows and c columns missing we prove a further unique completion
+    theorem allowing a deficit of t marks when 9(max(b,c)²+t) ≤ q. It yields an exact
+    formula in terms of incidence blocks when a plane exists. We also construct arrays
+    that admit no completion.
+  authors: ["Jason Davies"]
+  responsible_maintainers: ["Jason Davies"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B25", "51E15", "05C35"]
+
+sources:
+  - title: "Completing rectangle-free arrays to projective planes"
+    authors: ["Jason Davies"]
+    type: original-proof
+    relationship: other
+    location: "paper/projective-plane-completion.tex"
+    license: "Apache-2.0"
+    note: >-
+      The manuscript and the Lean development present the bounds, equality
+      characterisation, completion results and examples.
+  - title: "The Zarankiewicz problem, cages, and geometries"
+    authors: ["G. Damásdi", "T. Héger", "T. Szőnyi"]
+    type: article
+    relationship: background
+    id: "https://real.mtak.hu/13977/1/DHSzFIN.pdf"
+    location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 56 (2013), 3–37"
+    note: >-
+      Question 3.13 asks about m = q²+1. Theorem 3.11 gives an earlier bound near N.
+  - title: "Pair-packings and projective planes"
+    authors: ["D. R. Stinson"]
+    type: article
+    relationship: background
+    id: "doi:10.1017/S1446788700021728"
+    location: "Journal of the Australian Mathematical Society (Series A) 37 (1984), 27–38, Lemma 3.2"
+    note: >-
+      The switch in Section 6 adapts the construction to the two-sided deletion problem.
+  - title: "On a combinatorial problem"
+    authors: ["N. G. de Bruijn", "P. Erdős"]
+    type: article
+    relationship: background
+    id: "https://www.renyi.hu/~p_erdos/1948-01.pdf"
+    location: "Indagationes Mathematicae 10 (1948), 421–423"
+    note: >-
+      The line-count inequality used to restore short rows is proved within the library.
+  - title: "The nonexistence of certain finite projective planes"
+    authors: ["R. H. Bruck", "H. J. Ryser"]
+    type: article
+    relationship: background
+    id: "doi:10.4153/CJM-1949-009-2"
+    location: "Canadian Journal of Mathematics 1 (1949), 88–93"
+    note: >-
+      Context for the gap when there is no plane. The formalisation gives its own proof in
+      one residue class.
+  - title: "On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral"
+    authors: ["J. Dybizbański", "T. Dzido", "S. Radziszowski"]
+    type: article
+    relationship: background
+    id: "https://www.cs.rit.edu/~spr/PUBL/zr14.pdf"
+    location: "Ars Combinatoria 119 (2015), 275–287, Table 1 and Conjecture 5"
+    note: >-
+      The table supplies context for the examples at eight and eleven deletions. Lean
+      proves the two small upper bounds directly.
+
+related_formalizations:
+  - id: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+    relationship: other
+    note: >-
+      The companion project zarankiewicz-ramsey shares some incidence
+      definitions, reconstruction arguments and examples. Each repository
+      contains all its own proofs and depends directly only on Mathlib.
+
+status:
+  scope: >-
+    The comparison covers the all-column bounds, equality below the affine size, unique
+    completion, gaps when no plane exists, the rectangular deletion formula, and examples
+    that meet or fall short of the completion threshold. The proof library also proves the
+    intermediate structural lemmas. The full list of audited declarations is in
+    validation/Axioms.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Lean 4.37.0 and Mathlib v4.37.0 for the proofs, Python and SymPy
+        for independent finite and algebraic checks, and pdfLaTeX for the paper.
+  notes: >-
+    Jason Davies initiated and directed the investigation. Codex contributed to the
+    mathematical arguments, formalisation, manuscript, checks and repository packaging.
+    The deliberate placeholders in Challenge.lean are excluded from the proof counts.
+
+fidelity:
+  divergences: >-
+    Cardinalities are cast to integers so that the deletion expressions use ordinary
+    subtraction. Nonpositive row counts in the universal one-sided bound cause no problem,
+    since negative cardinalities cannot occur. Completion may add marks in old cells. Its
+    uniqueness fixes both sets of original labels. The proof for orders congruent to 6
+    modulo 36 uses a direct character sum. The general Bruck–Ryser theorem and literature
+    tables are outside the formalisation. The examples of Section 6 make no general claim
+    of extremality.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The manuscript and formal statements received several rounds of AI-assisted review.
+    The local checks include Lean kernel replay and statement comparison with NanoDa
+    and con-ron as additional kernels. No independent human peer review is claimed.
+
+alignment:
+  namespace: "PlaneCompletion"
+  statements:
+    - source: "Theorem 1 and Question 3.13 of Damásdi, Héger and Szőnyi"
+      lean: "PlaneCompletion.Recovery.oneSidedUpper"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        With N = q²+q+1 columns and m ≤ N rows, there are at most qm+max(m,q²+1) marks.
+    - source: "Theorem 1"
+      lean: "PlaneCompletion.Recovery.oneSidedExact"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        A plane of order q gives equality for every m from q² through N.
+    - source: "Theorem 1"
+      lean: "PlaneCompletion.Recovery.affineExact"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        At m = q² the exact value is (q+1)q²+1 whenever a plane exists.
+    - source: "Theorem 2"
+      lean: "PlaneCompletion.Recovery.belowAffineIff"
+      module: "PlaneCompletion.SubplaneRow"
+      status: proved
+      note: >-
+        For 2 ≤ m < q², equality holds exactly when q is the square of s = q²+1−m and a
+        plane of order q has a subplane of order s.
+    - source: "Theorem 2"
+      lean: "PlaneCompletion.Recovery.squareOrder"
+      module: "PlaneCompletion.SubplaneRow"
+      status: proved
+      note: >-
+        Every prime power s gives an attaining array at q = s² and m = q²+1−s.
+    - source: "Section 2"
+      lean: "PlaneCompletion.Recovery.exact15by21"
+      module: "PlaneCompletion.SubplaneRow"
+      status: proved
+      note: >-
+        The smallest subplane example gives exactly 77 marks on a 15 by 21 grid.
+    - source: "Section 2"
+      lean: "PlaneCompletion.Recovery.beforeAffine"
+      module: "PlaneCompletion.SubplaneRow"
+      status: proved
+      note: >-
+        At m = q²−1, a plane gives the exact value (q+1)m+1 except for one extra mark at q
+        = 4.
+    - source: "Theorem 3"
+      lean: "PlaneCompletion.Recovery.oneSidedThreshold"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        More than qm+q²+1 marks force m > q²+1 and a unique completion with the old labels
+        fixed.
+    - source: "Theorem 3 and Section 6"
+      lean: "PlaneCompletion.Recovery.sharpThreshold"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        At every m from q² to N an existing plane gives a counterexample to completion at
+        the threshold.
+    - source: "Theorem 3"
+      lean: "PlaneCompletion.Recovery.oneSidedGap"
+      module: "PlaneCompletion.OneSidedExact"
+      status: proved
+      note: >-
+        If no plane exists the threshold qm+q²+1 is itself an upper bound for every m ≤ N.
+    - source: "Theorem 3"
+      lean: "PlaneCompletion.noPlaneGap"
+      module: "PlaneCompletion.OneSided"
+      status: proved
+      note: >-
+        Without an order-q plane the square of side N loses at least q marks from (q+1)N.
+    - source: "Section 3"
+      lean: "PlaneCompletion.noPlaneSixMod36"
+      module: "PlaneCompletion.Ternary"
+      status: proved
+      note: >-
+        A character-sum argument rules out planes of order q congruent to 6 modulo 36.
+    - source: "Section 3"
+      lean: "PlaneCompletion.sixMod36Gap"
+      module: "PlaneCompletion.Ternary"
+      status: proved
+      note: >-
+        The square upper bound (q+1)N−q follows unconditionally in this residue class.
+    - source: "Theorem 5"
+      lean: "PlaneCompletion.Recovery.stability"
+      module: "PlaneCompletion.Stability"
+      status: proved
+      note: >-
+        After b row and c column deletions, a deficit of at most t from the baseline
+        forces unique completion if 9(max(b,c)²+t) ≤ q.
+    - source: "Corollary 6"
+      lean: "PlaneCompletion.Recovery.deletionUpper"
+      module: "PlaneCompletion.Rectangles"
+      status: proved
+      note: >-
+        When 9 max(b,c)² ≤ q, any nonnegative upper bound at b by c bounds the excess
+        above the deletion baseline.
+    - source: "Corollary 6"
+      lean: "PlaneCompletion.Recovery.deletionIff"
+      module: "PlaneCompletion.Rectangles"
+      status: proved
+      note: >-
+        The bound is attained exactly when a plane contains a block attaining the proposed
+        small bound.
+    - source: "Corollary 6"
+      lean: "PlaneCompletion.Recovery.exactFormula"
+      module: "PlaneCompletion.Rectangles"
+      status: proved
+      note: >-
+        For a plane order, the exact excess is the largest number of incidences between b
+        points and c lines in any such plane.
+    - source: "Corollary 6"
+      lean: "PlaneCompletion.Recovery.deletionExact"
+      module: "PlaneCompletion.Rectangles"
+      status: proved
+      note: >-
+        Every extremiser is obtained by deleting the labels of an optimal block while
+        keeping all remaining incidences.
+    - source: "Corollary 6"
+      lean: "PlaneCompletion.Recovery.rectangularGap"
+      module: "PlaneCompletion.Rectangles"
+      status: proved
+      note: >-
+        Without a plane the deficit exceeds q/9−max(b,c)².
+    - source: "Section 5"
+      lean: "PlaneCompletion.Recovery.sharpEight"
+      module: "PlaneCompletion.TernaryBlocks"
+      status: proved
+      note: >-
+        For q ≥ 576 the excess for eight deletions is at most 24.
+    - source: "Section 5"
+      lean: "PlaneCompletion.Recovery.sharpEleven"
+      module: "PlaneCompletion.TernaryBlocks"
+      status: proved
+      note: >-
+        For q ≥ 1089 the excess for eleven deletions is at most 39.
+    - source: "Section 5"
+      lean: "PlaneCompletion.Recovery.powersEight"
+      module: "PlaneCompletion.TernaryBlocks"
+      status: proved
+      note: >-
+        At q = 3ᵏ with k ≥ 6, the eight-deletion excess is exactly 24.
+    - source: "Section 5"
+      lean: "PlaneCompletion.Recovery.powersEleven"
+      module: "PlaneCompletion.TernaryBlocks"
+      status: proved
+      note: >-
+        At q = 3ᵏ with k ≥ 7, the eleven-deletion excess is exactly 39.
+    - source: "Section 6"
+      lean: "PlaneCompletion.Recovery.splitObstruction"
+      module: "PlaneCompletion.SwitchBlocks"
+      status: proved
+      note: >-
+        For a plane order q ≥ 3 every nonnegative split b+c+t = q has a counterexample
+        with degrees at most q+1.
+    - source: "Section 6"
+      lean: "PlaneCompletion.Recovery.triangleObstruction"
+      module: "PlaneCompletion.SwitchBlocks"
+      status: proved
+      note: >-
+        For a plane order q ≥ 6 even b+c+t = q−1 permits a counterexample, with b = 3 and
+        c = 2.
+    - source: "Section 6"
+      lean: "PlaneCompletion.Recovery.switchedCubic"
+      module: "PlaneCompletion.SwitchBlocks"
+      status: proved
+      note: >-
+        At q = s³ and b = c = s² a noncompletable array exceeds the baseline by at least
+        2s−2 for every prime power s.
+    - source: "Section 6"
+      lean: "PlaneCompletion.Recovery.nestedSwitch"
+      module: "PlaneCompletion.Nested"
+      status: proved
+      note: >-
+        At q = t⁶ for prime powers t, nested subplanes give a noncompletable square with
+        t⁴−⌊(t−1)/2⌋ deletions per side and at least two marks above the baseline.
+
+acknowledgements: "Lean, Mathlib and the Palomar template maintainers."

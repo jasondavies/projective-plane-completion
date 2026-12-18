@@ -1,6 +1,6 @@
 """Concrete tests for the completion arguments in Sections 4 to 6.
 
-Run with python3 check_completion.py. Only the last comparison uses the
+Run with python3 scripts/check_completion.py. Only the last comparison uses the
 original labels of the deleted points and lines. The paper gives the general
 proof of Theorem 5.
 """

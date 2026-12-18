@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlaneCompletion.Recovery.oneSidedUpper",
+    "PlaneCompletion.Recovery.oneSidedExact",
+    "PlaneCompletion.Recovery.affineExact",
+    "PlaneCompletion.Recovery.belowAffineIff",
+    "PlaneCompletion.Recovery.squareOrder",
+    "PlaneCompletion.Recovery.exact15by21",
+    "PlaneCompletion.Recovery.beforeAffine",
+    "PlaneCompletion.Recovery.oneSidedThreshold",
+    "PlaneCompletion.Recovery.sharpThreshold",
+    "PlaneCompletion.Recovery.oneSidedGap",
+    "PlaneCompletion.noPlaneGap",
+    "PlaneCompletion.noPlaneSixMod36",
+    "PlaneCompletion.sixMod36Gap",
+    "PlaneCompletion.Recovery.stability",
+    "PlaneCompletion.Recovery.deletionUpper",
+    "PlaneCompletion.Recovery.deletionIff",
+    "PlaneCompletion.Recovery.exactFormula",
+    "PlaneCompletion.Recovery.deletionExact",
+    "PlaneCompletion.Recovery.rectangularGap",
+    "PlaneCompletion.Recovery.sharpEight",
+    "PlaneCompletion.Recovery.sharpEleven",
+    "PlaneCompletion.Recovery.powersEight",
+    "PlaneCompletion.Recovery.powersEleven",
+    "PlaneCompletion.Recovery.splitObstruction",
+    "PlaneCompletion.Recovery.triangleObstruction",
+    "PlaneCompletion.Recovery.switchedCubic",
+    "PlaneCompletion.Recovery.nestedSwitch"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

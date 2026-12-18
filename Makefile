@@ -1,42 +1,50 @@
 PYTHON ?= python3
 LIB := PlaneCompletion
-PAPERS := paper
-EXAMPLES := check_completion.py check_one_sided.py
-ALGEBRA := check_algebra.py
+PAPERS := projective-plane-completion
+EXAMPLES := check_completion check_one_sided
+ALGEBRA := check_algebra
 
-.PHONY: verify paper figures proof audit kernel examples algebra
+.PHONY: verify paper figures cache proof audit kernel examples algebra $(EXAMPLES) $(ALGEBRA)
 
-verify: paper audit kernel examples algebra
+verify: paper
+	+PYTHON="$(PYTHON)" bash scripts/check.sh
 
 paper:
 	@mkdir -p build
-	@set -e; for p in $(PAPERS); do \
+	@set -e; cd paper; for p in $(PAPERS); do \
 		for pass in 1 2; do \
-			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build $$p.tex >build/$$p.stdout || { tail -40 build/$$p.stdout; exit 1; }; \
+			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=../build $$p.tex \
+				>../build/$$p.stdout || { tail -40 ../build/$$p.stdout; exit 1; }; \
 		done; \
-		if grep -E 'Warning|Overfull|Underfull|Missing character' build/$$p.log; then exit 1; fi; \
-		grep 'Output written' build/$$p.log; \
+		if grep -E 'Warning|Overfull|Underfull|Missing character' ../build/$$p.log; then exit 1; fi; \
+		grep 'Output written' ../build/$$p.log; \
 	done
 
 figures:
-	$(PYTHON) figures/build.py
+	$(PYTHON) scripts/build_figures.py
+
+cache:
+	lake exe cache get $$(awk '/^public import Mathlib\./ {print $$3}' Challenge.lean $(LIB)/*.lean | sort -u)
 
 proof:
 	lake build
 
 audit: proof
 	@mkdir -p build
-	lake env lean Audit.lean >build/audit.txt
-	@test "$$(grep -c '^#print axioms ' Audit.lean)" -gt 0
-	@test "$$(wc -l <build/audit.txt)" -eq "$$(grep -c '^#print axioms ' Audit.lean)"
-	@test "$$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' build/audit.txt)" -eq "$$(wc -l <build/audit.txt)"
-	@echo "Verified $$(wc -l <build/audit.txt) axiom lists."
+	lake env lean validation/Axioms.lean >build/axioms.txt
+	diff -u validation/axioms.txt build/axioms.txt
+	@test "$$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' build/axioms.txt)" -eq \
+		"$$(grep -c '^#print axioms ' validation/Axioms.lean)"
+	@echo "Verified $$(wc -l <build/axioms.txt) axiom lists."
 
 kernel: proof
 	LEAN_NUM_THREADS=2 lake env leanchecker -v $(LIB)
 
-examples:
-	@set -e; for example in $(EXAMPLES); do $(PYTHON) $$example; done
+examples: $(EXAMPLES)
+algebra: $(ALGEBRA)
 
-algebra:
-	@set -e; for check in $(ALGEBRA); do $(PYTHON) $$check; done
+$(EXAMPLES) $(ALGEBRA):
+	@mkdir -p build
+	$(PYTHON) scripts/$@.py >build/$@.txt
+	diff -u validation/$@.txt build/$@.txt
+	@cat build/$@.txt

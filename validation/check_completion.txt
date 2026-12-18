@@ -1,0 +1,14 @@
+Checked the full-column inequality on 17537 arrays, 1344 with positive counts.
+Order 3. Checked the bounded-degree examples at all b+c+t=q up to transposition.
+Order 5. Checked the bounded-degree examples at all b+c+t=q up to transposition.
+Order 7. Checked the bounded-degree examples at all b+c+t=q up to transposition.
+Order 11. Checked the bounded-degree examples at all b+c+t=q up to transposition.
+Order 13. Checked the bounded-degree examples at all b+c+t=q up to transposition.
+Order 8. Verified 579 marks on a 68 by 68 grid after deleting the cubic block.
+Order 8. Verified a noncompletable 69 by 69 array with 587 marks.
+Order 27. Verified 20670 marks on a 747 by 747 grid after deleting the cubic block.
+Order 27. Verified a noncompletable 748 by 748 array with 20696 marks.
+Verified four-deletion completions and near-pencils at orders 2, 3, 5, 7, 11 and 13.
+Verified 15 partial matrices at order 17
+Verified 15 partial matrices at order 23
+Verified 15 partial matrices at order 31

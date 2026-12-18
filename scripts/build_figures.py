@@ -7,7 +7,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "paper" / "figures"
 
 
 def mul(x, y):

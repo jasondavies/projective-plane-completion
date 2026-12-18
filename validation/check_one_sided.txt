@@ -1,0 +1,22 @@
+Order 2. Verified the upper bound through five rows and z(4,7)=13, z(5,7)=15.
+Order 2, 0 deleted rows. Verified 660 arrays up to row order.
+Order 2, 1 deleted rows. Verified 210 arrays up to row order.
+Order 2. Verified the sharp threshold at all 4 row counts.
+Order 3. Verified 2094 damaged planes.
+Order 3. Verified the sharp threshold at all 5 row counts.
+Order 5. Verified 8 damaged planes.
+Order 5. Verified the sharp threshold at all 7 row counts.
+Order 7. Verified 12 damaged planes.
+Order 7. Verified the sharp threshold at all 9 row counts.
+Order 11. Verified 20 damaged planes.
+Order 11. Verified the sharp threshold at all 13 row counts.
+Order 13. Verified 24 damaged planes.
+Order 13. Verified the sharp threshold at all 15 row counts.
+Order 17. Verified 32 damaged planes.
+Order 17. Verified the sharp threshold at all 19 row counts.
+Order 64. Nested block of side 17 has 74 marks, leaving 70 incidences after removing one row.
+Order 4. Recovered a subplane of order 2 from 77 marks on 15 by 21.
+Order 729. Nested block of side 81 has 744 marks, leaving 736 incidences after removing one row.
+Order 9. Recovered a subplane of order 3 from 793 marks on 79 by 91.
+Order 15625. Nested block of side 624 has 15669 marks, leaving 15647 incidences after removing one row.
+Order 25. Recovered a subplane of order 5 from 16151 marks on 621 by 651.

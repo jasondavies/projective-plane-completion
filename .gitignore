@@ -11,3 +11,4 @@ __pycache__/
 *.synctex.gz
 .venv/
 build/
+.DS_Store

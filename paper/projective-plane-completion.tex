@@ -1,9 +1,10 @@
+\pdfoutput=1
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[margin=26mm]{geometry}
-\usepackage[hidelinks,pdftitle={Completing rectangle-free arrays to projective planes}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Jason Davies},pdftitle={Completing rectangle-free arrays to projective planes}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \renewcommand{\arraystretch}{1.12}
@@ -11,15 +12,24 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \newcommand{\gap}{\Delta}
+\title{Completing rectangle-free arrays\\[3pt] to projective planes}
+\author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\nolinkurl{jason@jasondavies.com}}}}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries\@title\par}
+  \vspace{5pt}
+  {\large\@author\par}
+  \end{center}}
+\makeatother
 \begin{document}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
 \clubpenalty=10000
 \widowpenalty=10000
-\begin{center}
-{\LARGE\bfseries Completing rectangle-free arrays\\[3pt] to projective planes}
-\end{center}
+\maketitle
 \begin{abstract}
 For $N=q^2+q+1$ we study the maximum number $z(m,N)$ of marks
 in an $m\times N$ array with no marked rectangle. We prove
@@ -933,7 +943,12 @@ a special case of Lemma~4 for square arrays with degrees $q$ and $q+1$.
 The Lean 4.37.0 formalisation proves the bounds, the characterisations of
 equality, the uniqueness statements and the counterexamples. It also
 proves the obstruction for $q\equiv6\pmod{36}$ by a character sum.
-The file \texttt{LEAN.md} gives the precise scope and build instructions.
+The file \texttt{README.md} gives the precise scope and build instructions.
+
+\paragraph{Use of AI.}
+Jason Davies initiated and directed the investigation. OpenAI's Codex
+assisted with the mathematics, the Lean proofs and the preparation
+and revision of this manuscript.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser,
