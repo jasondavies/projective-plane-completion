@@ -84,15 +84,15 @@ theorem Linear.capacity (h : Linear F) (x : β) :
   rw [card_insert_of_notMem (missSelf F x)] at e
   omega
 
-/-- A pencil of at least q+1 long lines partitions the entire point set off x.
+/-- A pencil of at least q+1 heavy lines partitions the entire point set off x.
 This bounds the lengths of the other lines as well. -/
 theorem Linear.fullPoint (h : Linear F) (hq : 2 ≤ q)
     (n : (Fintype.card β : ℤ) = planeSize q)
-    (long : ∀ L ∈ F, q+1 ≤ (L.card : ℤ)) (big : q+1 ≤ ((pencil F x).card : ℤ)) :
+    (hHeavy : ∀ L ∈ F, q+1 ≤ (L.card : ℤ)) (big : q+1 ≤ ((pencil F x).card : ℤ)) :
     (∀ L ∈ F, (L.card : ℤ) = q+1) ∧
     ∀ L ∈ F, x ∈ L → ∀ K ∈ F, ¬Disjoint L K := by
   have lo (L) (hl : L ∈ pencil F x) : q ≤ (L.card : ℤ)-1 := by
-    have := long L (mem_filter.mp hl).1
+    have := hHeavy L (mem_filter.mp hl).1
     omega
   have b := sum_le_sum lo
   rw [sum_const,nsmul_eq_mul] at b
@@ -118,7 +118,7 @@ theorem Linear.fullPoint (h : Linear F) (hq : 2 ≤ q)
     rw [inter_eq_left.mpr sub] at a
     have b' := sum_le_sum le
     rw [sum_const,smul_eq_mul,mul_one] at b'
-    have := long K hk
+    have := hHeavy K hk
     refine ⟨by omega,(sum_eq_sum_iff_of_le le).mp ?_⟩
     rw [sum_const,smul_eq_mul,mul_one]; omega
   constructor

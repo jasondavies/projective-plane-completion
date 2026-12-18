@@ -213,12 +213,9 @@ variable {q : ℤ}
 case of the Bruck–Ryser obstruction is needed. -/
 theorem noPlaneSixMod36 (hq : 2 ≤ q) (h : q % 36 = 6) : ¬ HasPlane q := by
   rintro ⟨α,β,M,A,B,p⟩
-  let R : A → B → ℤ := fun i j => M i.val j.val
+  let R := Recovery.restrict M A B
   have pr : Plane q R univ univ := by
-    refine ⟨⟨fun _ _ => p.free.bit _ _,?_⟩,by simpa using p.rows,by simpa using p.cols,?_,?_⟩
-    · intro i k j l ne w x y z
-      exact Subtype.ext (p.free.rect (i := i.val) (i' := k.val) (j := j.val) (j' := l.val)
-        (fun e => ne (Subtype.ext e)) w x y z)
+    refine ⟨Recovery.restrictFree p.free A B,by simpa using p.rows,by simpa using p.cols,?_,?_⟩
     · intro i _
       change ∑ j ∈ B.attach, M i.val j.val = _
       rw [sum_attach]

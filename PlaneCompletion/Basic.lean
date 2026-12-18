@@ -29,11 +29,32 @@ theorem Free.flip (f : Free M) : Free (Function.swap M) where
 
 def deg (M : α → β → ℤ) (B : Finset β) (i : α) := ∑ j ∈ B, M i j
 def mass (M : α → β → ℤ) (A : Finset α) (B : Finset β) := ∑ i ∈ A, deg M B i
+/-- A heavy row has at least q+1 marks. It is full at q+1 and long above q+1. -/
 def heavy (M : α → β → ℤ) (A : Finset α) (B : Finset β) (q : ℤ) :=
   A.filter fun i => q < deg M B i
 
 theorem turn (M : α → β → ℤ) (A : Finset α) (B : Finset β) :
     mass M A B = mass (Function.swap M) B A := sum_comm
+
+namespace Recovery
+
+/-- Use the selected rows and columns as the label types of a new array. -/
+def restrict (M : α → β → ℤ) (A : Finset α) (B : Finset β) (i : A) (j : B) := M i.val j.val
+
+theorem restrictFree (f : Free M) (A : Finset α) (B : Finset β) : Free (restrict M A B) := by
+  refine ⟨fun _ _ => f.bit _ _,?_⟩
+  intro i k j l ne w x y z
+  exact Subtype.ext (f.rect (i := i.val) (i' := k.val) (j := j.val) (j' := l.val)
+    (fun h => ne (Subtype.ext h)) w x y z)
+
+theorem restrictMass (M : α → β → ℤ) (A : Finset α) (B : Finset β) :
+    mass (restrict M A B) univ univ = mass M A B := by
+  change ∑ i ∈ A.attach, ∑ j ∈ B.attach, M i.val j.val = _
+  simp only [sum_attach]
+  rw [sum_attach A (fun i => ∑ j ∈ B, M i j)]
+  rfl
+
+end Recovery
 
 theorem Free.nonneg (f : Free M) (i j) : 0 ≤ M i j := by
   rcases f.bit i j with e|e <;> simp [e]

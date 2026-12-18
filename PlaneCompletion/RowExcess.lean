@@ -73,20 +73,20 @@ theorem fewerRows (f : Free M) (hq : 2 ≤ q) (n : (Fintype.card β : ℤ) = pla
   · linarith only [cs,mul_pos (sub_pos.mpr e) a,mul_nonneg (show 0 ≤ (H.card:ℤ)-1 by omega) b.le]
   linarith only [cs,mul_nonneg (sub_nonneg.mpr dense) a.le,mul_pos (show 0 < (H.card:ℤ)-1 by omega) b]
 
-/-- The long rows form a linear family with total excess k+u. -/
+/-- The heavy rows form a linear family with total excess k+u. -/
 theorem retainedFamily (f : Free M) (hq : 2 ≤ q)
     (n : (Fintype.card β : ℤ) = planeSize q) (H : Finset α)
     {k u : ℤ} (hu : 0 < k+u)
     (sz : (H.card : ℤ) = q^2+1-k) (e : mass M H univ = (q+1)*H.card+k+u)
-    (long : ∀ i ∈ H, q+1 ≤ deg M univ i) :
+    (hHeavy : ∀ i ∈ H, q+1 ≤ deg M univ i) :
     Boundary.Family q k u (H.image (marks M)) := by
   let F := H.image (marks M)
   have len (L) (hl : L ∈ F) : q+1 ≤ (L.card : ℤ) := by
     obtain ⟨i,hi,rfl⟩ := mem_image.mp hl
     rw [marksSize f]
-    exact long _ hi
+    exact hHeavy _ hi
   have inj := distinct f H (fun i hi => by
-    have := long i hi; rw [←marksSize f] at this; omega)
+    have := hHeavy i hi; rw [←marksSize f] at this; omega)
   have countF : (F.card : ℤ) = H.card := by unfold F; rw [card_image_of_injOn inj]
   have tot : ∑ L ∈ F, Boundary.excess q L = k+u := by
     unfold Boundary.excess

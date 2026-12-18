@@ -77,7 +77,7 @@ sources:
       proves the two small upper bounds directly.
 
 related_formalizations:
-  - id: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+  - id: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄"
     relationship: other
     note: >-
       The companion project zarankiewicz-ramsey shares some incidence

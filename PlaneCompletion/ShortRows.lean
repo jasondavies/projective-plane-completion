@@ -40,7 +40,7 @@ theorem few : missing M q b < q := by
   unfold missing low
   omega
 
-theorem long (L) (hl : L ∈ kept M q) : q+1 ≤ (L.card : ℤ) := by
+theorem keptHeavy (L) (hl : L ∈ kept M q) : q+1 ≤ (L.card : ℤ) := by
   obtain ⟨i,hi,rfl⟩ := mem_image.mp hl
   rw [marksSize g.free]
   exact (mem_filter.mp hi).2
@@ -52,7 +52,7 @@ theorem sizes :
     apply card_image_of_injOn
     apply distinct g.free
     intro i hi
-    have := g.long _ (mem_image_of_mem (marks M) hi)
+    have := g.keptHeavy _ (mem_image_of_mem (marks M) hi)
     have := g.order; omega
   have s : ((high M q).card : ℤ) + (low M q).card = planeSize q-b := by
     rw [←g.rows,←card_univ]; exact splitCard _ _ _ _
@@ -67,12 +67,12 @@ theorem core : Core q (missing M q b) (kept M q) := by
     have le := sum_le_sum (s := univ) fun x _ =>
       show ((pencil (kept M q) x).card : ℤ) ≤ q by have := bad x; omega
     rw [count,sum_const,nsmul_eq_mul,card_univ,g.points] at le
-    have lo := (sum_le_sum g.long).trans le
+    have lo := (sum_le_sum g.keptHeavy).trans le
     rw [sum_const,nsmul_eq_mul,g.sizes.1,planeSize] at lo
     have := g.few
     nlinarith [g.order]
   obtain ⟨x,hx⟩ := big
-  exact (h.fullPoint g.order g.points g.long hx).1
+  exact (h.fullPoint g.order g.points g.keptHeavy hx).1
 
 theorem excess :
     (∑ i ∈ low M q, (q - deg M univ i)) + (low M q).card ≤ t := by

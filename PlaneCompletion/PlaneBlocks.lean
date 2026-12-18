@@ -31,21 +31,6 @@ def Block (q b c e : ℤ) : Prop :=
 
 def Best (q b c e : ℤ) := Block q b c e ∧ ∀ z, Block q b c z → z ≤ e
 
-def restrict (M : α → β → ℤ) (A : Finset α) (B : Finset β) (i : A) (j : B) := M i.val j.val
-
-theorem restrictFree (f : Free M) (A : Finset α) (B : Finset β) : Free (restrict M A B) := by
-  refine ⟨fun _ _ => f.bit _ _,?_⟩
-  intro i k j l ne w x y z
-  exact Subtype.ext (f.rect (i := i.val) (i' := k.val) (j := j.val) (j' := l.val)
-    (fun h => ne (Subtype.ext h)) w x y z)
-
-theorem restrictMass (M : α → β → ℤ) (A : Finset α) (B : Finset β) :
-    mass (restrict M A B) univ univ = mass M A B := by
-  change ∑ i ∈ A.attach, ∑ j ∈ B.attach, M i.val j.val = _
-  simp only [sum_attach]
-  rw [sum_attach A (fun i => ∑ j ∈ B, M i j)]
-  rfl
-
 theorem Block.size (h : Block q b c e) : 0 ≤ e ∧ e ≤ b*c := by
   obtain ⟨_,_,_,_,P,_,T,p,_,_,rfl,rfl,rfl⟩ := h
   refine ⟨sum_nonneg (fun _ _ => sum_nonneg (fun _ _ => p.free.nonneg _ _)),?_⟩

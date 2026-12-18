@@ -105,7 +105,7 @@ theorem embed (p : Core q 0 T) (s : R.image (marks M) ⊆ T) :
   exact ⟨⟨f,g.separate p f hf⟩,p.plane,fun i x e =>
     (marked (f i) x).mpr (hf i (mem_filter.mpr ⟨mem_univ _,e⟩))⟩
 
-/-- In any completion the long rows already had all their marks. -/
+/-- In any completion the retained rows already had all their marks. -/
 theorem other {j : α ↪ γ} (c : CompletesRows q M P j) :
     Core q 0 (univ.image (marks P)) ∧ R.image (marks M) ⊆ univ.image (marks P) := by
   have len (u : γ) : ((marks P u).card : ℤ) = q+1 :=
@@ -216,20 +216,9 @@ theorem noPlaneGap (hq : 2 ≤ q) (no : ¬ HasPlane q) :
     Upper (planeSize q) ((q+1)*planeSize q - q) := by
   intro α β M A B f ca cb
   by_contra! bad
-  let R : A → B → ℤ := fun i j => M i.val j.val
-  have fr : Free R := by
-    refine ⟨fun _ _ => f.bit _ _,?_⟩
-    intro i k j l ne w x y z
-    exact Subtype.ext (f.rect (i := i.val) (i' := k.val) (j := j.val) (j' := l.val)
-      (fun h => ne (Subtype.ext h)) w x y z)
-  have me : mass R univ univ = mass M A B := by
-    change ∑ i ∈ A.attach, ∑ j ∈ B.attach, M i.val j.val = _
-    simp only [sum_attach]
-    rw [sum_attach A (fun i => ∑ j ∈ B, M i j)]
-    rfl
   obtain ⟨T,_,p,_⟩ := oneSidedCompletion (b := 0) (t := q-1) hq
-    (by decide) (by omega) (by omega) fr (by simpa using ca) (by simpa using cb)
-    (by rw [me,sub_zero]; omega)
+    (by decide) (by omega) (by omega) (Recovery.restrictFree f A B)
+    (by simpa using ca) (by simpa using cb) (by rw [Recovery.restrictMass,sub_zero]; omega)
   exact no ⟨T,B,entry T,univ,univ,p.plane⟩
 
 end PlaneCompletion

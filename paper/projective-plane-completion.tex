@@ -39,9 +39,9 @@ Every array with more than $qm+q^2+1$ marks completes uniquely to
 a projective plane of order $q$. For $2\le m<q^2$, equality at this
 threshold occurs precisely when $m=q^2+1-\sqrt q$ and a plane of
 order $q$ contains a subplane of order $\sqrt q$.
-We also prove unique completion with rows and columns missing on
-both sides. This determines $z(N-b,N-c)$ for $b,c\le\sqrt q/3$ in
-terms of incidences between $b$ points and $c$ lines in a plane.
+We also prove unique completion with both rows and columns missing.
+When a plane of order $q$ exists and $b,c\le\sqrt q/3$, this determines
+$z(N-b,N-c)$ in terms of incidences between $b$ points and $c$ lines.
 \end{abstract}
 
 \section{The bound with all columns retained}\label{oneside}
@@ -64,12 +64,15 @@ Damásdi, Héger and Szőnyi \cite[Theorem~3.11]{DHS} proved
 $z(m,N)\le(q+1)m$ for $q\ge15$ and $m\ge N-q/2$, with $m\le N$.
 They asked whether the bound holds at $m=q^2+1$ for all large $q$
 \cite[Question~3.13]{DHS}. We answer this for every $q\ge2$.
-One row earlier, their affine-plane construction is already optimal.
+One row earlier, their affine-plane construction is already optimal
+whenever a plane of order $q$ exists.
+
+Put $T_m=qm+q^2+1$. At $m=q^2+1$ this equals the plane count $(q+1)m$.
 
 \textbf{Theorem 1.}
 \emph{For integers $q\ge2$ and $1\le m\le N$,}
 \begin{equation}
- z(m,N)\le qm+\max\{m,q^2+1\}. \label{boundary}
+ z(m,N)\le \max\{(q+1)m,T_m\}. \label{boundary}
 \end{equation}
 \emph{If a plane of order $q$ exists, equality holds for $q^2\le m\le N$.
 In particular, in these orders}
@@ -77,21 +80,19 @@ In particular, in these orders}
  z(q^2,N)=(q+1)q^2+1,\qquad z(q^2+1,N)=(q+1)(q^2+1).
 \]
 
-Put $T_m=qm+q^2+1$. The bound changes form at $m=q^2+1$.
-For $2\le m<q^2$, a single long row is the key to equality at $T_m$
-(Theorem~2). Above $T_m$ marks, the array determines a plane
-(Theorem~3). In Sections~\ref{criterion}--\ref{limits} we allow
-both points and lines to be missing.
+At $T_m$ marks a single row can be too long for any completion.
+For $2\le m<q^2$ we classify all such arrays (Theorem~2).
+Above $T_m$ the array determines a unique plane (Theorem~3).
+Sections~\ref{criterion}--\ref{limits} allow both rows and columns to be missing.
 
 \emph{Proof.}
-We show that more than $qm+q^2+1$ marks force more than $q^2+1$
-rows of length at least $q+1$, all of length exactly $q+1$.
-Discard the \emph{short} rows, those of length at most $q$.
-The $h$ remaining rows, called lines, have
-\[
- E>E_0:=qh+q^2+1
-\]
-marks. Clearly $h\ge1$. Counting ordered pairs of lines at the points
+Call a row \emph{short} if it has at most $q$ marks and \emph{heavy}
+otherwise. A heavy row is \emph{full} at $q+1$ marks and \emph{long}
+above $q+1$. We show that above $T_m$ there are more than $q^2+1$
+heavy rows and all are full.
+
+Discard the short rows. The $h$ remaining rows, called lines, have
+$E>E_0:=qh+q^2+1$ marks. Thus $h\ge1$. Counting ordered pairs of lines at the points
 and applying Cauchy--Schwarz gives $E(E-N)\le Nh(h-1)$. Since $E_0\ge N$,
 \[
  0>E_0(E_0-N)-Nh(h-1)=(h-1)\big(q^3+q-(q+1)h\big),
@@ -117,7 +118,9 @@ We have
 \[
  \sum_x y_x=qk-u-1<(q+1)P\le\sum_x p_x.
 \]
-For any point $x$ put $y=y_x$, $p=p_x$ and let $U_x$ consist of the
+The idea is to start at a point of minimum ratio $y_x/p_x$ and find
+an unjoined point with an even smaller ratio. First, for any $x$,
+put $y=y_x$, $p=p_x$ and let $U_x$ consist of the
 other points not joined to $x$. The $q-y$ lines through $x$ give
 $|U_x|=q(y+1)-p$. A line $L$ avoiding $x$ meets them in at most $q-y$
 points, so $|L\cap U_x|\ge y+1+p_L$. Count incidences on $U_x$ first
@@ -132,18 +135,16 @@ with weights $p_L$ and then without. Since $p_L^2\ge p_L$, we obtain
 The second inequality is an equality precisely when every line $L$
 avoiding $x$ meets $U_x$ in exactly $y+1+p_L$ points.
 
-Now minimise $y_x/p_x$ over the points with $p_x>0$.
-The totals above give $p\ge y+1$, and $yp_z\le py_z$ for every $z$.
-Thus
+Now minimise $y_x/p_x$ for $p_x>0$. The totals give $p\ge y+1$.
+By minimality $yp_z\le py_z$ for every $z$, so
 \begin{equation}\label{ratio}
  \begin{aligned}
  0&\ge \sum_{z\in U_x}(yp_z-py_z)\\
   &\ge y(P-p)+\big(p+y(y+1)\big)u+(p-y-1)\big(p(q-1)-yk\big).
  \end{aligned}
 \end{equation}
-The last expression is positive since $k\le q-1$ and $u>0$. This
-contradiction proves the assertion about the retained rows, hence
-\eqref{boundary}.
+Since $k\le q-1$ and $u>0$, the last expression is positive, a contradiction.
+This proves \eqref{boundary}.
 
 If a plane of order $q$ exists, keep any $m$ of its rows for $m\ge q^2+1$.
 For $m=q^2$ use an affine plane and a singleton column
@@ -187,8 +188,11 @@ For $0<r\le q+1$ the latter sum is smaller, so there is an ordinary
 point. At $r=0$ every point is full, and every two points are joined.
 \hfill$\square$
 
-The forcing step works for any $r$ whenever an ordinary point exists.
-We will use this even when more than $q+1$ lines are missing.
+\textbf{Extra steps.}
+Suppose instead that $r+d$ lines are missing, where $0\le r\le q+1$
+and $d\ge0$. If at least $d(q+1)$ points are ordinary, we can take
+$d$ steps before applying the result above, since each forced line
+affects only $q+1$ points.
 
 \textbf{Theorem 2.}
 \emph{For $q\ge2$ and $2\le m<q^2$, put $s=q^2+1-m$. Then}
@@ -230,7 +234,7 @@ Thus $h\ge2$ and the pair count again gives $h>q^2-q+1$.
 
 \textit{Only one line has excess length.}
 Use the notation of Theorem~1 with $u=0$, $1\le k=q^2+1-h<q$
-and $P=k$. Call a line with $p_L>0$ long. At the point $x$ of minimum
+and $P=k$. At the point $x$ of minimum
 ratio, \eqref{ratio} gives
 \[
  0\ge y(k-p)+(p-y-1)\big(p(q-1)-yk\big).
@@ -303,10 +307,8 @@ Each line $J\ne L$ now meets all other lines, since
  \sum_{z\in J}(\deg(z)-1)=(q+1)(q-1)-(k-1)=h-1.
 \]
 Remove $L$. The remaining lines meet pairwise and $q+1+k$ lines
-are missing. All $q^2-k\ge k(q+1)$ points of $\Omega$ are ordinary.
-Each can force a new line as above, and each step
-affects only $q+1$ points. Thus we can take $k$ steps and then apply
-the restoring lines argument with $q+1$ lines missing.
+are missing. All $q^2-k\ge k(q+1)$ points of $\Omega$ are ordinary,
+enough for the $k$ extra steps needed to restore the lines.
 
 Every point of $L$ now lies on $k+1$ added lines. The set $L$ and the
 added lines both have size $k^2+k+1$. Every pair of points of $L$ has
@@ -347,6 +349,11 @@ total defect at most $t$. We first show that the remaining lines meet
 pairwise. For $q\ge15$ this follows from the embedding theorem of
 Metsch \cite[Result~3.9]{DHS}. We give a direct proof for all $q\ge2$.
 
+A disjoint pair would force at least two lines consisting entirely of
+points of defect at least two. Removing all such lines leaves an
+intersecting family that we can complete. Counting pairs of newly
+added lines then shows that at most one line could have been removed.
+
 \subsection*{Counting disjoint pairs}
 Put $s=q+1-r\ge2$ and let $f_x=q+1-\deg(x)$ be the defect of point $x$.
 The lines through $x$ cover $q$ other points each, so $f_x\ge0$.
@@ -384,7 +391,7 @@ so $2g_x\ge q+\mu_L$.
 \subsection*{The line forced by an ordinary point}
 Fix an ordinary point $x$. Then $|C_x|=q+1$.
 For each line $L$ let $t_L$ count the lines through $x$ disjoint from $L$.
-A line avoiding $x$ meets the lines through $x$ in distinct points.
+If $x\notin L$, the $q-t_L$ lines through $x$ that meet $L$ do so at distinct points.
 Thus, including the case $x\in L$,
 \begin{equation}
  |L\cap C_x|=1+t_L,\qquad \sum_L t_L=A_x. \label{traceforced}
@@ -444,11 +451,8 @@ no ordinary point has lost a line. There were at least
 \[
  \sum_x f_x(2-f_x)=r(q+2-r)+M\ge d(q+1)
 \]
-ordinary points. Whenever an ordinary point exists, the construction
-in Section~\ref{below} adds a line meeting every current line once,
-regardless of how many lines are missing. Each step affects only $q+1$
-points, so we can take $d$ steps. Just $r<q$ lines are now missing
-and the restoring lines argument completes the family to a plane.
+ordinary points. With $r+d$ lines missing and $r<q$, this suffices
+for the $d$ extra steps of Section~\ref{below} and hence for completion.
 
 \subsection*{Counting pairs of added lines}
 Let $\mathcal B$ be the $B=r+d<4q/3-1$ lines added in all.
@@ -581,15 +585,9 @@ columns of $U$ are forced. \hfill$\square$
 
 \section{Completion near the deletion bound}\label{stability}
 
-We allow unequal deletion sizes and take $z(b,c)=0$ if either side is empty.
-
 \textbf{Theorem 5.}
-\emph{Let $q\ge2$ and $b,c,t\ge0$ be integers. Put $m=\max\{b,c\}$.
-If}
-\[
- 9(m^2+t)\le q,
-\]
-\emph{every rectangle-free $(N-b)\times(N-c)$ array with at least
+\emph{Let $q\ge2$ and $b,c,t\ge0$ be integers. Put $m=\max\{b,c\}$ and
+$K=m^2+t$. If $9K\le q$, every rectangle-free $(N-b)\times(N-c)$ array with at least
 $(q+1)(N-b-c)-t$ marks has a unique completion to a plane of order $q$.}
 
 The theorem allows missing points, missing lines and holes among the
@@ -597,21 +595,21 @@ retained incidences. With all columns retained, Theorem~3 gives
 the sharp condition $b+t<q$ whenever a plane exists.
 
 \emph{Proof.}
-We set aside exceptional vertices but keep their incidences in the
-counts. As in Section~\ref{criterion}, each ordinary row should determine
-one missing line. We show that a disagreement would force more meetings
-among its points than the degree estimates allow.
-
-Put $K=m^2+t$. If $K=0$, the pair bound forces every degree to be
-$q+1$, giving the plane itself. Henceforth $1\le K\le q/9$.
+If $K=0$, the pair bound forces every degree to be $q+1$, giving
+the plane itself. Assume $1\le K\le q/9$.
+We first bound every degree by $q+1$ and show that fewer than $3K/2$
+vertices on each side are exceptional. Among the remaining rows,
+two ordinary rows that miss one another must determine the same missing
+column. A disagreement would force more meetings than the degree bounds
+allow. We then apply Lemma~4 and restore the exceptional rows.
 
 \subsection*{Concentration of the degrees}
 Let $M$ have $p=N-b$ rows, $\ell=N-c$ columns and $e$ marks. Put
 \[
  a=p-(q+1)c-t\ge q(q-m),\qquad e\ge qp+a.
 \]
-Call a row heavy if its degree $d_i$ exceeds $q$. Let $h=a+u$ be
-the number of heavy rows and $H=(q+1)h+P$ their total degree.
+Write $d_i$ for the row degrees. Let $h=a+u$ count the heavy rows
+($d_i>q$) and $H=(q+1)h+P$ be their total degree.
 Then $P\ge0$ and $u+P\ge\sum_{d_i\le q}(q-d_i)\ge0$.
 Counting pairs of columns gives
 \[
@@ -810,8 +808,8 @@ are collinear as in Section~\ref{above}. Two discarded rows assigned the same li
 would share at least $2(q-K)-(q+1)>1$ points. The assignments are
 therefore forced and distinct, proving unique completion. \hfill$\square$
 
-When planes of order $q$ exist, write $I_q(b,c)$ for the largest number
-of incidences of $b$ points and $c$ lines in any such plane.
+Take $z(b,c)=0$ if $bc=0$. When planes of order $q$ exist, let $I_q(b,c)$
+be the maximum number of incidences between $b$ points and $c$ lines in any such plane.
 
 \textbf{Corollary 6.}
 \emph{For integers $q\ge2$ and $0\le b,c\le\sqrt q/3$,}
@@ -876,7 +874,8 @@ since $L$ and $R$ have lost their only common point. Now $L$ and $K$
 are full and disjoint, ruling out every completion.
 
 \textit{Every split of $q$.}
-For $q\ge3$ and $b+c+t=q$ with $b,c,t\ge0$, we may take $b\ge c$
+Suppose a plane of order $q\ge3$ exists. For $b+c+t=q$ with
+$b,c,t\ge0$, we may take $b\ge c$
 by transposition. Delete $b$ lines through one point, that point and
 $c$ further points on the first deleted line. If $b=0$, delete just
 one point. Then $e=b+c$, and \eqref{switch} holds since $c\le q-2$.
@@ -884,7 +883,7 @@ The resulting array has $(q+1)(N-b-c)-t$ marks. Thus Theorem~3 is
 sharp even with the degree restriction for $q^2+1\le m\le N$.
 
 \textit{A triangle.}
-For $q\ge6$, delete the three sides and three vertices of a triangle.
+In a plane of order $q\ge6$, delete the three sides and three vertices of a triangle.
 Here $b=3$, $c=2$, $e=6$ and \eqref{switch} holds. Taking $t=q-6$
 shows that $b+c+t<q$ alone does not suffice for completion.
 
@@ -934,8 +933,8 @@ Do extremal arrays at these sizes always complete? Does completion
 hold for $b=c=o(q^{2/3})$ and $t=o(q)$?
 
 \paragraph{Related work.}
-The companion paper \emph{Zarankiewicz numbers near projective planes
-and bipartite Ramsey bounds} uses these two blocks to show the limits
+The companion paper \cite[Proposition~7 and the following construction]{Davies}
+uses these two blocks to show the limits
 of bounding colour classes separately. It also gives a direct proof of
 a special case of Lemma~4 for square arrays with degrees $q$ and $q+1$.
 
@@ -957,6 +956,9 @@ Canadian Journal of Mathematics \textbf{1} (1949), 88--93.
 \bibitem{DHS} G.~Damásdi, T.~Héger and T.~Szőnyi,
 \href{https://real.mtak.hu/13977/1/DHSzFIN.pdf}{The Zarankiewicz problem, cages, and geometries},
 Ann. Univ. Sci. Budapest. Eötvös Sect. Math. \textbf{56} (2013), 3--37.
+\bibitem{Davies} J.~Davies,
+\emph{Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for $C_4$},
+companion manuscript.
 \bibitem{dBE} N.~G.~de Bruijn and P.~Erdős,
 \href{https://www.renyi.hu/~p_erdos/1948-01.pdf}{On a combinatorial problem},
 Indagationes Mathematicae \textbf{10} (1948), 421--423.
