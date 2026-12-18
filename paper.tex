@@ -1,0 +1,937 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,pdftitle={Completing rectangle-free arrays to projective planes}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\PG}{\mathrm{PG}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\gap}{\Delta}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{center}
+{\LARGE\bfseries Completing rectangle-free arrays\\[3pt] to projective planes}
+\end{center}
+\begin{abstract}
+For $N=q^2+q+1$ we study the maximum number $z(m,N)$ of marks
+in an $m\times N$ array with no marked rectangle. We prove
+$z(m,N)\le qm+\max\{m,q^2+1\}$ for $q\ge2$ and $1\le m\le N$,
+answering Question~3.13 of Damásdi, Héger and Szőnyi.
+Every array with more than $qm+q^2+1$ marks completes uniquely to
+a projective plane of order $q$. For $2\le m<q^2$, equality at this
+threshold occurs precisely when $m=q^2+1-\sqrt q$ and a plane of
+order $q$ contains a subplane of order $\sqrt q$.
+We also prove unique completion with rows and columns missing on
+both sides. This determines $z(N-b,N-c)$ for $b,c\le\sqrt q/3$ in
+terms of incidences between $b$ points and $c$ lines in a plane.
+\end{abstract}
+
+\section{The bound with all columns retained}\label{oneside}
+
+A set of marks in an $m\times n$ array is \emph{rectangle-free} if no
+two rows share two marked columns. Its maximum size is the Zarankiewicz
+number $z(m,n)=z(m,n;2,2)$. Write $z(n)=z(n,n)$. Throughout,
+$q\ge2$ is an integer and $N=q^2+q+1$.
+
+A projective plane of order $q$ has $N$ points and $N$ lines. Each
+line contains $q+1$ points, each point lies on $q+1$ lines and each
+pair of points determines one line. Its incidence matrix is
+rectangle-free. A \emph{completion} embeds the array in such a matrix,
+preserving its marks and allowing new marks even in old cells.
+Uniqueness allows relabelling the new rows and columns.
+We ask how many marks force such a completion.
+
+View the $N$ columns as points and each row as a set of points.
+Damásdi, Héger and Szőnyi \cite[Theorem~3.11]{DHS} proved
+$z(m,N)\le(q+1)m$ for $q\ge15$ and $m\ge N-q/2$, with $m\le N$.
+They asked whether the bound holds at $m=q^2+1$ for all large $q$
+\cite[Question~3.13]{DHS}. We answer this for every $q\ge2$.
+One row earlier, their affine-plane construction is already optimal.
+
+\textbf{Theorem 1.}
+\emph{For integers $q\ge2$ and $1\le m\le N$,}
+\begin{equation}
+ z(m,N)\le qm+\max\{m,q^2+1\}. \label{boundary}
+\end{equation}
+\emph{If a plane of order $q$ exists, equality holds for $q^2\le m\le N$.
+In particular, in these orders}
+\[
+ z(q^2,N)=(q+1)q^2+1,\qquad z(q^2+1,N)=(q+1)(q^2+1).
+\]
+
+Put $T_m=qm+q^2+1$. The bound changes form at $m=q^2+1$.
+For $2\le m<q^2$, a single long row is the key to equality at $T_m$
+(Theorem~2). Above $T_m$ marks, the array determines a plane
+(Theorem~3). In Sections~\ref{criterion}--\ref{limits} we allow
+both points and lines to be missing.
+
+\emph{Proof.}
+We show that more than $qm+q^2+1$ marks force more than $q^2+1$
+rows of length at least $q+1$, all of length exactly $q+1$.
+Discard the \emph{short} rows, those of length at most $q$.
+The $h$ remaining rows, called lines, have
+\[
+ E>E_0:=qh+q^2+1
+\]
+marks. Clearly $h\ge1$. Counting ordered pairs of lines at the points
+and applying Cauchy--Schwarz gives $E(E-N)\le Nh(h-1)$. Since $E_0\ge N$,
+\[
+ 0>E_0(E_0-N)-Nh(h-1)=(h-1)\big(q^3+q-(q+1)h\big),
+\]
+so $h>q^2-q+1$.
+
+If $q+1$ lines pass through a point, they cover all other points
+exactly once. Each then has length $q+1$, and any line avoiding the
+point has the same length since it meets each of these lines at most
+once. For $h>q^2+1$ such a point exists, as $(q+1)(q^2+1)=qN+1$.
+
+Suppose instead that $h=q^2+1-k$ with $0\le k<q$. Write
+\[
+ u=E-E_0,\qquad p_L=|L|-q-1,\qquad P=\sum_L p_L=k+u.
+\]
+Since $u>0$, some line has length greater than $q+1$, so at most $q$
+lines pass through each point. Compare the shortage of lines through
+a point with their total excess length. Put
+\[
+ y_x=q-\deg(x)\ge0,\qquad p_x=\sum_{L\ni x}p_L.
+\]
+We have
+\[
+ \sum_x y_x=qk-u-1<(q+1)P\le\sum_x p_x.
+\]
+For any point $x$ put $y=y_x$, $p=p_x$ and let $U_x$ consist of the
+other points not joined to $x$. The $q-y$ lines through $x$ give
+$|U_x|=q(y+1)-p$. A line $L$ avoiding $x$ meets them in at most $q-y$
+points, so $|L\cap U_x|\ge y+1+p_L$. Count incidences on $U_x$ first
+with weights $p_L$ and then without. Since $p_L^2\ge p_L$, we obtain
+\begin{equation}\label{unjoinedcount}
+ \begin{aligned}
+ \sum_{z\in U_x}p_z&\ge(y+2)(P-p),\\
+ \sum_{z\in U_x}y_z&\le q|U_x|-(h-q+y)(y+1)-(P-p)\\
+ &=y(P-p)-(y+1)u-(q-1-y)(p-y-1).
+ \end{aligned}
+\end{equation}
+The second inequality is an equality precisely when every line $L$
+avoiding $x$ meets $U_x$ in exactly $y+1+p_L$ points.
+
+Now minimise $y_x/p_x$ over the points with $p_x>0$.
+The totals above give $p\ge y+1$, and $yp_z\le py_z$ for every $z$.
+Thus
+\begin{equation}\label{ratio}
+ \begin{aligned}
+ 0&\ge \sum_{z\in U_x}(yp_z-py_z)\\
+  &\ge y(P-p)+\big(p+y(y+1)\big)u+(p-y-1)\big(p(q-1)-yk\big).
+ \end{aligned}
+\end{equation}
+The last expression is positive since $k\le q-1$ and $u>0$. This
+contradiction proves the assertion about the retained rows, hence
+\eqref{boundary}.
+
+If a plane of order $q$ exists, keep any $m$ of its rows for $m\ge q^2+1$.
+For $m=q^2$ use an affine plane and a singleton column
+\cite[Remark~3.12]{DHS}. More generally, for $q^2\le m\le N$
+delete $N-m$ rows through one point, erase its column and put a
+single mark back in that column in a row originally avoiding the point.
+This gives a rectangle-free array with
+\[
+ (q+1)m-\big(q+1-(N-m)\big)+1=qm+q^2+1
+\]
+marks. The row of length $q+2$ rules out completion. \hfill$\square$
+
+\section{Equality below the affine plane}\label{below}
+
+We first explain how a single point can force a missing line. In a family of lines, a point on $d$ lines
+has \emph{defect} $q+1-d$. Points of defect zero are \emph{full} and those
+of defect one are \emph{ordinary}.
+
+\textbf{Restoring lines.}
+\emph{Suppose $N-r$ sets of size $q+1$ on $N$ points meet pairwise
+in exactly one point, where $0\le r\le q+1$. They extend uniquely
+to the lines of a plane of order $q$.}
+
+\emph{Proof.}
+If $x$ is ordinary, the $q$ lines through it cover all but $q$ points.
+Together with $x$, those uncovered points form the only possible
+new line through $x$. Each old line avoiding $x$ meets the $q$ lines
+through it in distinct points and so contains exactly one uncovered
+point. The enlarged family still meets pairwise once.
+
+To justify repeating this step, let $d_x$ be the degrees and
+$f_x=q+1-d_x$. We have $d_x\le q+1$, since each line through $x$
+accounts for $q$ other points. Counting incidences and ordered
+pairs of lines gives
+\[
+ \sum_x d_x=(N-r)(q+1),\qquad
+ \sum_x d_x(d_x-1)=(N-r)(N-r-1).
+\]
+Hence $\sum_x f_x=r(q+1)$ and $\sum_x f_x(f_x-1)=r(r-1)$.
+For $0<r\le q+1$ the latter sum is smaller, so there is an ordinary
+point. At $r=0$ every point is full, and every two points are joined.
+\hfill$\square$
+
+The forcing step works for any $r$ whenever an ordinary point exists.
+We will use this even when more than $q+1$ lines are missing.
+
+\textbf{Theorem 2.}
+\emph{For $q\ge2$ and $2\le m<q^2$, put $s=q^2+1-m$. Then}
+\[
+ z(m,N)=T_m
+ \quad\Longleftrightarrow\quad
+ \begin{gathered}
+ q=s^2\ \text{and some plane of order }q\\[-2pt]
+ \text{contains a subplane of order }s.
+ \end{gathered}
+\]
+\emph{Every array attaining $T_m$ is obtained by replacing the lines
+of such a subplane by one row consisting of all its points. In particular
+$z(s^4+1-s,s^4+s^2+1)=T_{s^4+1-s}$ for every prime power $s$.}
+
+\emph{Proof.}
+In a plane of order $q=s^2$, remove the $q+s+1$ lines of a subplane of
+order $s$ and insert its point set as one row. Every pair in the new row
+had its join removed. There are $m=q^2+1-s$ rows and
+$(q+1)(m-1)+q+s+1=T_m$ marks. For prime powers $s$ use
+$\PG(2,s)\subset\PG(2,s^2)$. Figure~\ref{fig:subplane} shows the first case.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/subplane.pdf}
+\caption{The construction for $z(15,21)$. The first seven columns
+represent the points of a Fano subplane of $\PG(2,4)$. Replace the
+seven shaded rows in (a) by one row on the seven subplane points in
+(b), keeping the fourteen rows below them.}
+\label{fig:subplane}
+\end{figure}
+
+For the converse, suppose there are $T_m$ marks, allowing $m=q^2$
+as well. Every row has length at least $q$ by applying Theorem~1
+after deleting it. Discard the short rows as before. The remaining
+$h$ lines have $E=qh+q^2+1>0$ marks. A single remaining line would
+contain every point, leaving no room for a second row of length $q$.
+Thus $h\ge2$ and the pair count again gives $h>q^2-q+1$.
+
+\textit{Only one line has excess length.}
+Use the notation of Theorem~1 with $u=0$, $1\le k=q^2+1-h<q$
+and $P=k$. Call a line with $p_L>0$ long. At the point $x$ of minimum
+ratio, \eqref{ratio} gives
+\[
+ 0\ge y(k-p)+(p-y-1)\big(p(q-1)-yk\big).
+\]
+Since $p(q-1)-yk\ge q-1>0$, we have $p=y+1$ and either $p=k$ or $y=0$.
+
+If $p=k$, all long lines pass through $x$. Were there two, every
+$z\ne x$ would have $p_z<k$, so $y_z\ge(k-1)p_z/k$ would imply
+$y_z\ge p_z$ by integrality. This contradicts
+$\sum_z(p_z-y_z)\ge k+1$.
+
+Suppose $y=0$, $p=1$. Put $C_x=U_x\cup\{x\}$. Then $|C_x|=q$.
+In \eqref{unjoinedcount}
+the upper bound on $\sum_{z\in U_x}y_z$ is zero. Hence every point
+of $C_x$ has $y_z=0$ and every line $J$ avoiding $x$ meets $C_x$
+in exactly $1+p_J$ points. In particular every line of length $q+1$
+meets $C_x$ once.
+
+A second long line $J$ would avoid $x$. It contains at least two points
+$z,w$ of $C_x$. At each of them \eqref{unjoinedcount} gives $p_z=p_w=1$,
+since $y_z=y_w=0$ and both weights are positive. Thus $p_J=1$ and
+$J\cap C_x=\{z,w\}$. The only point of $C_x$ other than $z$ joined
+to $z$ is $w$. Consequently $C_x\setminus C_z=\{w\}$. The same argument
+at $z$ gives $|C_z|=q$ and the same intersection counts.
+Thus $C_z\setminus C_x$ also has size one. The $q-1$ lines through $w$
+other than $J$ each meet both sets $C_x,C_z$ once, so all contain
+the unique point of $C_z\setminus C_x$. This is impossible since
+$q>k\ge2$.
+
+\textit{The size of the long line.}
+Write $L$ for the unique long line, of length $q+1+k$. Summing the
+degrees on $L$ and using the fact that each other line meets it at
+most once gives
+\[
+ \sum_{x\in L}y_x\ge(q-1)|L|-(h-1)=qk-1=\sum_x y_x.
+\]
+Thus every other line meets $L$ once and every point off $L$ lies
+on $q$ lines. On $L$ we have $p_x=k$, so \eqref{unjoinedcount} gives
+$y_x\ge k-1$. It follows that
+\begin{equation}
+ \sum_{x\in L}(y_x-k+1)=q-k^2\ge0. \label{squarecost}
+\end{equation}
+
+Let $\Omega$ be the $q^2-k$ points outside $L$. Each $z\in\Omega$ is
+joined to $q(q-1)$ other points of $\Omega$, leaving $q-k$ points
+including $z$ itself. A discarded row meets $L$ at most once, so would
+contain at least $q-1$ mutually unjoined points of $\Omega$. This forces
+$k=1$, in which case $h=q^2\ge m$ and there is no discarded row either.
+Thus $h=m$. At $m=q^2$ we have proved that one row has length $q+2$
+and all others length $q+1$.
+
+Now $m<q^2$ and $k=s\ge2$. By \eqref{squarecost} at least two points
+$x,x'$ of $L$ have $y_x=y_{x'}=k-1$. For each such $x$,
+$U_x\subseteq\Omega$ has size $k(q-1)$ and every line avoiding $x$
+meets $U_x$ in exactly $k$ points, again by equality in
+\eqref{unjoinedcount}. The $q-k$ lines through $x'$ other than $L$
+therefore give
+\[
+ |U_x\cap U_{x'}|=k(q-1)-k(q-k)=k(k-1)>0.
+\]
+Each point of $\Omega\setminus U_x$ is joined to every point of $U_x$,
+since its $q-1$ lines avoiding $x$ cover $k(q-1)$ points there.
+Hence the intersection contains, with any one point, all its unjoined
+neighbours in $\Omega$. Thus $k(k-1)\ge q-k$, forcing $q=k^2$.
+
+\textit{Recovering the subplane.}
+Equality in \eqref{squarecost} gives $y_x=k-1$ everywhere on $L$.
+Each line $J\ne L$ now meets all other lines, since
+\[
+ \sum_{z\in J}(\deg(z)-1)=(q+1)(q-1)-(k-1)=h-1.
+\]
+Remove $L$. The remaining lines meet pairwise and $q+1+k$ lines
+are missing. All $q^2-k\ge k(q+1)$ points of $\Omega$ are ordinary.
+Each can force a new line as above, and each step
+affects only $q+1$ points. Thus we can take $k$ steps and then apply
+the restoring lines argument with $q+1$ lines missing.
+
+Every point of $L$ now lies on $k+1$ added lines. The set $L$ and the
+added lines both have size $k^2+k+1$. Every pair of points of $L$ has
+its join among those lines. Counting pairs shows that the average of
+$a(a-1)$, where $a$ counts points of $L$ on an added line, is $k(k+1)$.
+Since the average of $a$ is $k+1$, its variance is zero. These points
+and lines therefore form the required subplane. \hfill$\square$
+
+\textbf{One row below $q^2$.}
+Whenever a plane of order $q$ exists,
+\[
+ z(q^2-1,N)=(q+1)(q^2-1)+1+\mathbf1_{\{q=4\}}.
+\]
+Indeed the only possible exception to $z(m,N)\le T_m-1$ at this row
+count has $s=2$ and $q=4$, where $z(15,21)=77$. Otherwise delete a
+row of length $q+1$ from the affine example of Theorem~1.
+
+\section{Unique completion above the bound}\label{above}
+\textbf{Theorem 3.}
+\emph{Let $q\ge2$ and $1\le m\le N$. Every rectangle-free
+$m\times N$ array with more than $qm+q^2+1$ marks has a unique
+completion to a plane of order $q$. The threshold is sharp whenever
+a plane exists and $q^2\le m\le N$. If no plane of order $q$ exists,
+then}
+\[
+ z(m,N)\le qm+q^2+1,\qquad z(N)\le(q+1)N-q.
+\]
+
+\emph{Proof.}
+Sharpness follows from the construction in Theorem~1, and the upper bounds
+follow from completion. Put $m=N-b$. The threshold condition says
+that the array has at least $(q+1)m-t$ marks for some integer $t\ge0$
+with $b+t<q$.
+
+Discard all $k$ short rows. By the proof of Theorem~1, the remaining
+$N-r$ lines have length $q+1$, where $r=b+k<q$. The short rows have
+total defect at most $t$. We first show that the remaining lines meet
+pairwise. For $q\ge15$ this follows from the embedding theorem of
+Metsch \cite[Result~3.9]{DHS}. We give a direct proof for all $q\ge2$.
+
+\subsection*{Counting disjoint pairs}
+Put $s=q+1-r\ge2$ and let $f_x=q+1-\deg(x)$ be the defect of point $x$.
+The lines through $x$ cover $q$ other points each, so $f_x\ge0$.
+Also $\sum_x f_x=r(q+1)$. Write $\mu_L$ for the number of lines
+disjoint from $L$ and $M=\sum_L\mu_L$. Counting first on $L$ and
+then over all lines gives
+\begin{equation}
+ \mu_L=\sum_{x\in L} f_x-r,\qquad
+ M+\sum_x f_x(f_x-1)=r(r-1). \label{misspairs}
+\end{equation}
+Call a line \emph{bad} if $\mu_L>0$ and \emph{good} otherwise.
+Every point on a bad line has positive defect, since the $q+1$ lines
+through a full point cover all points. Thus a bad line misses at least
+$s$ lines.
+
+Let $C_x$ consist of $x$ and the $qf_x$ points not joined to it.
+For $f_x>0$ every member of $C_x$ has positive defect. Summing
+\eqref{misspairs} over the lines through $x$ counts each point outside
+$C_x$ once, giving
+\begin{equation}
+ A_x+\sum_{y\in C_x\setminus\{x\}}(f_y-1)=f_x(r-f_x),
+ \qquad A_x=\sum_{L\ni x}\mu_L. \label{localmiss}
+\end{equation}
+Let $a_x,g_x$ count the bad and good lines through $x$, respectively.
+For $f_x>0$ each bad line through $x$ misses at least $s-1+f_x$ lines.
+Hence
+\[
+ a_x(s-1+f_x)\le f_x(r-f_x),\qquad
+ (g_x-1)(s-1+f_x)\ge q(s-1).
+\]
+In particular $g_x\ge2$. At an ordinary point $x$ (that is, $f_x=1$)
+we have $2(a_x-1)+\mu_L\le A_x\le r-1\le q-2$ for every $L\ni x$,
+so $2g_x\ge q+\mu_L$.
+
+\subsection*{The line forced by an ordinary point}
+Fix an ordinary point $x$. Then $|C_x|=q+1$.
+For each line $L$ let $t_L$ count the lines through $x$ disjoint from $L$.
+A line avoiding $x$ meets the lines through $x$ in distinct points.
+Thus, including the case $x\in L$,
+\begin{equation}
+ |L\cap C_x|=1+t_L,\qquad \sum_L t_L=A_x. \label{traceforced}
+\end{equation}
+Let $O_x$ be the ordinary points of $C_x$. By \eqref{localmiss},
+$|O_x|\ge q+1-(r-1-A_x)=s+1+A_x$. For $y\in O_x$ put
+\[
+ D_{xy}=|C_x\setminus C_y|=|C_y\setminus C_x|=\sum_{L\ni y} t_L.
+\]
+Indeed the sum counts the points of $C_x$ other than $y$ joined to $y$.
+If $z\in C_x\setminus C_y$, each good line through $z$ meets $C_x$
+only in $z$ and meets $C_y$ once, by \eqref{traceforced} at $x$ and $y$.
+These intersections with $C_y$ are distinct, so $D_{xy}\ge g_z\ge2$.
+
+No line $L$ contains distinct $y,z\in O_x$. Otherwise
+$z\in C_x\setminus C_y$ and $y\in C_x\setminus C_z$. The sums for
+$D_{xy}$ and $D_{xz}$ share only the term $t_L$, giving
+\[
+ q+\mu_L\le g_y+g_z\le D_{xy}+D_{xz}
+ \le A_x+t_L\le r-1+\mu_L,
+\]
+a contradiction. Consequently $O_x\subseteq O_y$ for each $y\in O_x$,
+and equality follows by symmetry. Moreover
+\[
+ \sum_{y\in O_x}D_{xy}\le A_x<|O_x|.
+\]
+Each positive summand is at least two. Thus more than half the points
+$z$ of $O_x$ satisfy $C_z=C_x$. Applying this also at $y\in O_x$,
+the two majorities intersect, so $C_y=C_x$.
+
+If $L,K$ are disjoint and $x\in L$ is ordinary, then
+$|K\cap C_x|\ge2$. For each $y\in O_x$ we have $C_y=C_x$, so
+\eqref{traceforced} gives a line through $y$ disjoint from $K$.
+These lines are distinct. Thus $\mu_K\ge|O_x|>A_x\ge\mu_L$.
+By symmetry, two disjoint lines cannot both contain ordinary points.
+
+\subsection*{Setting aside lines with no ordinary points}
+Let $\mathcal D$ consist of the lines on which every point has defect
+at least two, and put $d=|\mathcal D|$. Each disjoint pair contains
+a member of $\mathcal D$. If any disjoint pair exists, then $d\ge s$.
+Indeed, if a bad line contains an ordinary point, take the lines it
+misses. Otherwise all bad lines belong to $\mathcal D$.
+
+Each member of $\mathcal D$ misses at least $2(q+1)-r=q+1+s$
+lines. Hence $d(q+1+s)\le M\le r(r-1)$, so $d<q$.
+Let $e$ count unordered intersecting pairs within $\mathcal D$.
+Counting disjoint pairs in both orders and correcting for internal
+pairs, then bounding the size of the union of $\mathcal D$, gives
+\[
+ M\ge2d(q+1+s)-2\left(\binom d2-e\right),\qquad
+ \sum_x f_x(f_x-1)\ge2\big(d(q+1)-e\big).
+\]
+By \eqref{misspairs}, $r(r-1)\ge d(4q+5+2s-d)$, whence $3d<q$.
+
+Remove $\mathcal D$. The remaining lines meet pairwise once, and
+no ordinary point has lost a line. There were at least
+\[
+ \sum_x f_x(2-f_x)=r(q+2-r)+M\ge d(q+1)
+\]
+ordinary points. Whenever an ordinary point exists, the construction
+in Section~\ref{below} adds a line meeting every current line once,
+regardless of how many lines are missing. Each step affects only $q+1$
+points, so we can take $d$ steps. Just $r<q$ lines are now missing
+and the restoring lines argument completes the family to a plane.
+
+\subsection*{Counting pairs of added lines}
+Let $\mathcal B$ be the $B=r+d<4q/3-1$ lines added in all.
+For $K\in\mathcal D$ every pair of points of $K$ has its join in
+$\mathcal B$, since no retained line contains two of them. Each
+$z\in K$ lies on $\rho_z\ge3$ lines of $\mathcal B$, having had
+defect at least two even before removing $K$. We claim that for
+every $q$-element subset $S$ of $K$,
+\begin{equation}
+ \sum_{z\in S}\rho_z(\rho_z-1)\ge q^2. \label{secants}
+\end{equation}
+
+Take $L\in\mathcal B$ maximising $|K\cap L|=u+1$. Then $u\ge1$.
+The joins from $z\in K$ to the other $q$ points give $u\rho_z\ge q$.
+For $z\notin L$ the joins to $K\cap L$ give $\rho_z\ge u+1$.
+Put $\delta=\max\{0,u(u+1)-q\}$. We have
+\[
+ \rho_z(\rho_z-1)\ge
+ \begin{cases}
+ q-\delta & z\in K\cap L,\\
+ q+\delta & z\in K\setminus L.
+ \end{cases}
+\]
+Indeed, when $\delta=0$ we have $\rho_z\ge u+1$ everywhere. Otherwise
+$(\rho_z-u)(\rho_z-u-1)\ge0$ gives
+$\rho_z(\rho_z-1)\ge2u\rho_z-u(u+1)\ge q-\delta$.
+Off $L$ we have the stronger bound $u(u+1)$.
+
+If $2(u+1)\le q$, at least half of $S$ lies off $L$, proving
+\eqref{secants}. Otherwise $2u+1\ge q$. Through each point of
+$K\cap L$ pass at least two further lines of $\mathcal B$, all distinct.
+Thus $2(u+1)\le B-1$, giving $3(u+1)\le2q-3$.
+Together the inequalities force $q\ge9$ and $|S\setminus L|\ge4$.
+Four points off $L$ already contribute $4u(u+1)\ge q^2-1$,
+and any fifth point proves \eqref{secants}.
+
+Two members of $\mathcal D$ would have disjoint $q$-element subsets.
+Their contributions to \eqref{secants} count distinct ordered pairs
+of lines of $\mathcal B$, so $B(B-1)\ge2q^2$, impossible.
+Thus $d\le1<s$ and there are no disjoint pairs.
+
+\subsection*{Restoring the short rows}
+All $N-r$ lines therefore complete uniquely by Section~\ref{below}.
+Each short row contains at least $q+1-(t-k+1)=q-t+k>r$ points, since
+each of the other $k-1$ short rows lacks at least one mark.
+All joins of pairs in this row are among the $r$ added lines, so
+its points are collinear by the de Bruijn--Erd\H{o}s theorem \cite{dBE}.
+Indeed, if they were not, the incidence matrix of these points against
+their joining lines would have row Gram matrix equal to the all-ones matrix plus a positive
+diagonal matrix, forcing at least as many lines as points. Two short
+rows assigned the same line
+would share at least $q+1-t\ge2$ points. This proves existence and
+uniqueness. \hfill$\square$
+
+For example, the gap from $(q+1)N$ is at least $q$ whenever
+$q\equiv6\pmod{36}$. Indeed $q\equiv2\pmod4$ and $3$ divides $q$
+exactly once, so $q$ is not a sum of two squares. The Bruck--Ryser
+theorem \cite{BR} therefore excludes a plane of this order.
+
+\section{Recovering missing columns}\label{criterion}
+
+Deleting $b$ rows and $c$ columns with $e$ mutual incidences from a
+plane leaves $(q+1)(N-b-c)+e$ marks. We will recover the plane even
+when some further marks are missing. Two rows \emph{meet} if they
+share a marked column and \emph{miss} otherwise. The same terminology
+applies to columns. Write $i\sim j$ for a mark in row $i$, column $j$.
+
+Let $M$ be a rectangle-free zero--one matrix with $N-b$ rows and $N-c$
+columns, where $b,c\ge0$. Suppose all degrees are at most $q+1$.
+The \emph{defect} of a vertex is $q+1$ minus its degree. Call vertices
+of defect zero \emph{full} and those of defect one \emph{ordinary}.
+Write $\lambda,\lambda'$ for the vectors of row and column defects.
+With $J$ an all-ones matrix of the indicated size, put
+\[
+ W=J+qI-MM^{\mathsf T},\qquad W'=J+qI-M^{\mathsf T}M.
+\]
+The diagonal of $W$ is $\lambda$. Off the diagonal, $W_{ix}=1$ if
+rows $i,x$ miss one another and $0$ if they meet. The same description
+holds for $W'$ on columns. Associativity gives
+\begin{equation}
+ WM-MW'=\lambda\mathbf1^{\mathsf T}-\mathbf1(\lambda')^{\mathsf T}.
+ \label{commute}
+\end{equation}
+For an ordinary row $i$ let $C_i$ consist of $i$ and the rows it misses.
+Thus the $i$th row of $W$ is the indicator of $C_i$.
+
+Call a column a \emph{test column} if it is full and meets every
+other column. For such a column $j$, \eqref{commute} and a count of
+the columns it meets give
+\begin{equation}
+ \sum_{x\sim j}W_{ix}=\lambda_i,\qquad
+ \sum_{x\sim j}\lambda_x=q(q+1)-(N-c-1)=c. \label{partition}
+\end{equation}
+
+\textbf{Lemma 4 (completion criterion).}
+\emph{Let $b\le q+1$. Suppose that}
+\begin{enumerate}
+\item \emph{every full row meets every other row, and every nonfull
+column contains a full row,}
+\item \emph{some test column contains no row of defect at least two,
+and each row of defect at least two lies on a test column containing
+no other such row,}
+\item \emph{if $i,j$ are ordinary and $j\in C_i$, then $C_i=C_j$.}
+\end{enumerate}
+\emph{Then $M$ has a unique completion, with no further marks in old cells.}
+
+\emph{Proof.}
+A full column has no room for another mark. Adding a mark to a nonfull
+column would create a rectangle with a full row by condition 1.
+
+Let $U$ have the indicators of the distinct sets $C_i$ as columns.
+Each ordinary row belongs to exactly one set by condition 3, and full
+rows belong to none. By \eqref{partition} every test column meets each
+set once. The first test column in condition 2 therefore counts exactly
+$c$ sets. On a test column isolating a row $x$ of defect at least two,
+every other row belongs to as many sets as its defect. Counting again
+gives $x$ membership in exactly $\lambda_x$ sets.
+
+We claim $W=UU^{\mathsf T}$. The two matrices agree on ordinary and
+full rows, hence also on the corresponding columns. For a test column
+$m_j$ we have $Wm_j=\lambda$ and $U^{\mathsf T}m_j=\mathbf1$, so
+$UU^{\mathsf T}m_j=U\mathbf1=\lambda$. Condition 2 isolates each
+remaining column of $W-UU^{\mathsf T}$, proving the claim.
+
+Thus the rows of $[\,M\ U\,]$ have size $q+1$ on $N$ columns and meet
+pairwise once. The restoring lines argument in Section~\ref{below}, with columns
+as points, completes them uniquely. In any completion the unique new column through an ordinary
+row $i$ must contain precisely $C_i$ among the old rows. Hence the $c$
+columns of $U$ are forced. \hfill$\square$
+
+\section{Completion near the deletion bound}\label{stability}
+
+We allow unequal deletion sizes and take $z(b,c)=0$ if either side is empty.
+
+\textbf{Theorem 5.}
+\emph{Let $q\ge2$ and $b,c,t\ge0$ be integers. Put $m=\max\{b,c\}$.
+If}
+\[
+ 9(m^2+t)\le q,
+\]
+\emph{every rectangle-free $(N-b)\times(N-c)$ array with at least
+$(q+1)(N-b-c)-t$ marks has a unique completion to a plane of order $q$.}
+
+The theorem allows missing points, missing lines and holes among the
+retained incidences. With all columns retained, Theorem~3 gives
+the sharp condition $b+t<q$ whenever a plane exists.
+
+\emph{Proof.}
+We set aside exceptional vertices but keep their incidences in the
+counts. As in Section~\ref{criterion}, each ordinary row should determine
+one missing line. We show that a disagreement would force more meetings
+among its points than the degree estimates allow.
+
+Put $K=m^2+t$. If $K=0$, the pair bound forces every degree to be
+$q+1$, giving the plane itself. Henceforth $1\le K\le q/9$.
+
+\subsection*{Concentration of the degrees}
+Let $M$ have $p=N-b$ rows, $\ell=N-c$ columns and $e$ marks. Put
+\[
+ a=p-(q+1)c-t\ge q(q-m),\qquad e\ge qp+a.
+\]
+Call a row heavy if its degree $d_i$ exceeds $q$. Let $h=a+u$ be
+the number of heavy rows and $H=(q+1)h+P$ their total degree.
+Then $P\ge0$ and $u+P\ge\sum_{d_i\le q}(q-d_i)\ge0$.
+Counting pairs of columns gives
+\[
+ \sum_i(d_i-q)^2\le \ell(\ell-1)-(2q-1)(qp+a)+pq^2
+ \le (b+1)N+2qt\le (b+2)N.
+\]
+Since $\sum_{i\ {\rm heavy}}(d_i-q)\ge a$, Cauchy--Schwarz gives
+$\ell/h\le(b+2)(N/a)^2\le5(m+2)/3$, using $N/a\le91/72$.
+
+Let $x_j$ count heavy rows in column $j$. Counting ordered pairs of
+heavy rows gives $\sum_j x_j(x_j-1)\le h(h-1)$, so
+$H^2-\ell H\le\ell h(h-1)$. Substituting for $H$ and dividing by $h$ gives
+\[
+ (q+c)(u+P)+(q+2-c-\ell/h)P+P^2/h
+ \le \ell q-(q+c)a=(q+c)B-c(c-1)^2,
+\]
+where $B=t+b+c(c-1)\le K$. Since $q+2-c-\ell/h\ge(q+c)/2$,
+we get $u+P\le K$ and $P\le2K$.
+
+Expand the same pair count about $w=q+1-c$. With $\epsilon_j=|x_j-w|$,
+\begin{equation}
+ \begin{aligned}
+ V:=\sum_j\epsilon_j^2
+ &\le h(h-1)-(2w-1)H+\ell w^2\\
+ &=q(B-u)+(b+t-u)^2-c(c-1)^2-(2q+1-2c)P\\
+ &\le(q+K)K=:V_0 .
+ \end{aligned}\label{variance}
+\end{equation}
+Indeed $-u\le P$ and $|b+t-u|\le K+P$, so the excess over
+$V_0$ is at most $(2K+P+2c-q-1)P\le0$.
+
+Since $m-1\le K/4$, every column meets at least
+$q-K/4-\sqrt{V_0}>11q/18$ heavy rows. Dually each row meets
+more than $11q/18$ heavy columns and the total column shortfall below
+$q$ is at most $K$. A row of degree at least $q+2$ would therefore
+meet at least $(q-1)(q+2)+11q/18-K>p-1$ other rows. Dually no column
+has degree above $q+1$. Thus heavy vertices are precisely the full
+vertices. Now $P=0$, so at most $u$ rows have defect at least two and
+\begin{equation}
+ 0\le u\le K,\qquad V\le V_0-qu . \label{variance2}
+\end{equation}
+Indeed $b+t,u\in[0,K]$, so $(b+t-u)^2\le K^2$ in \eqref{variance}.
+
+\subsection*{Setting aside the exceptional vertices}
+Call a row \emph{exceptional} if some full row misses it. Define
+exceptional columns dually. Write $E,G$ for these sets and $P_0$
+for the nonexceptional rows. We show $|E|,|G|<3K/2$.
+
+A full row $i$ misses $\sum_{j\sim i}\lambda'_j-b$ rows, by counting
+the other rows it meets. Since a column of positive defect contains
+at most $q$ marks, the sum of these counts over all full rows is at most
+\[
+ q\sum_j\lambda'_j-bh
+ \le q((q+1)b+t)-ba
+ = q(bc+t)+b(b+c+t-1)\le(q+m)K.
+\]
+Here $h\ge a$ since $P=0$, and $b+c+t-1\le K$.
+The dual estimate holds for full columns.
+
+If full row $i$ misses row $x$, every full column $j$ through $x$
+satisfies $(WM)_{ij}\ge1$. By \eqref{commute}, $(MW')_{ij}\ge1$,
+so $j$ misses a column through $i$. Thus every full column meeting an exceptional row misses some column.
+If $d=\lceil3K/2\rceil$ rows were exceptional, counting their full
+neighbours by the dual of \eqref{variance} and subtracting pairwise
+intersections would give at least
+\[
+ d\left(q+1-m-\sqrt{V_0/d}-(d-1)/2\right)>(q+m)K
+\]
+such columns, a contradiction. For $K\ge3$ the bracket exceeds
+$q-K-q/6\ge13q/18$ since $m-1\le K/4$ and $q\ge27$, while
+$m<q/12$. For $K=1,2$ use $m\le1$, $d=K+1$ and $q\ge9K$.
+This proves $|E|,|G|<3K/2\le q/6$.
+
+Call a full column \emph{intact} if it avoids $E$. Each full row
+missing another row meets $G$, since the column through $i$ missed
+by $j$ above belongs to $G$. Dually every intact column meets every
+other column. Each row in $P_0$ shares at most one column with each
+row in $E$, so it meets more than $11q/18-|E|>4q/9$ intact columns.
+
+\subsection*{When ordinary rows miss one another}
+Degrees and meetings still refer to $M$. Write $W_*=W[P_0,P_0]$.
+For full $i\in P_0$ its $i$th row is zero, since every row missed
+by $i$ is exceptional. For every intact column $j$,
+\begin{equation}
+ \sum_{x\sim j} W_{ix}=\lambda_i\quad(i\in P_0),\qquad
+ \sum_{x\sim j}\lambda_x=c. \label{intact}
+\end{equation}
+For ordinary $i\in P_0$, let $C_i$ be the support of its row in $W_*$.
+All its members are nonfull, and each intact column meets $C_i$ once.
+
+We claim that ordinary $i,j\in P_0$ missing one another have $C_i=C_j$.
+Call a row \emph{bad} if it belongs to a pair violating this claim.
+First we show that any two distinct sets $C_i,C_j$ differ substantially.
+Put $s=\sqrt K$ and
+\[
+ d=5q/6+1-7s/3 .
+\]
+If $x\in C_j\setminus C_i$, every intact column through $x$ gives
+a distinct member of $C_i\setminus C_j$. Thus both differences have
+size above $4q/9$. If $z$ is the smaller size, average the number
+of intact columns through the larger difference. By Cauchy--Schwarz
+and the dual of \eqref{variance},
+\[
+ z\ge q+1-m-|E|-\sqrt{V_0/z}>5q/6+1-s-\sqrt{V_0/z}.
+\]
+Using $z>4q/9$ gives $z>5q/8$ since $\sqrt{V_0/z}<8s/5$.
+Using this improved bound gives $z>d$ since $\sqrt{V_0/z}<4s/3$.
+
+For a violating pair $i,j$, more than $d-u$ members $x$ of
+$C_i\setminus C_j$ are ordinary. Each misses $i$ and meets $j$,
+so $C_x\ne C_i$. Hence each is bad and meets at least $d$ members of
+$C_i$, namely those in $C_i\setminus C_x$.
+
+\subsection*{Counting the forced meetings}
+Write $D_j=q+1-x_j\le s+\epsilon_j$. This counts the nonfull rows
+on column $j$ plus its defect $\lambda'_j$. For ordinary $i\in P_0$ put
+\[
+ p_i=\sum_{z\in G,\ z\sim i}D_z .
+\]
+Each $z$ contributes $D_z$ at most $D_z$ times. Thus
+\begin{equation}
+ \sum_i p_i\le\sum_{z\in G} D_z^2
+ \le3K|G|+\tfrac32 V\le qK/2+\tfrac32 V. \label{chargefull}
+\end{equation}
+If there is a bad row, take one minimising $p_i$. By the preceding
+paragraph we can choose a set $A$ of bad ordinary members of $C_i$,
+each meeting at least $d$ other members of $C_i$, with
+\[
+ a'=|A|=\lfloor d-u\rfloor+1,\qquad 0<d-u<a'\le5q/6.
+\]
+Indeed $u\le K\le q/9$ and $s\ge1$. Let $y_j$ count members of $C_i$
+and $z_j$ members of $A$ on column $j$. We need at least $a'd$ ordered
+meetings, counted by $\sum_j z_j(y_j-1)$.
+
+\textit{Full columns.}
+For full $j$, every column missed by $j$ belongs to $G$. Thus
+\eqref{commute} gives
+\[
+ y_j\le(WM)_{ij}=1+\sum_{z\in G,\ z\sim i}W'_{zj}.
+\]
+For $x\in A$ and any column $z$, the same identity gives
+\[
+ (MW')_{xz}=(WM)_{xz}-\lambda_x+\lambda'_z\le D_z .
+\]
+Indeed $x\notin E$ misses no full row, and subtracting $\lambda_x$
+covers any diagonal contribution. Summing the bound on $y_j-1$
+over full $j$ through $x$ and extending the inner sum to all columns
+by nonnegativity gives at most $p_i$. Full columns therefore account
+for at most $a'p_i$ meetings.
+
+\textit{Nonfull columns.}
+Here $z_j\le y_j\le s-1+\epsilon_j$. Using
+$z_j\epsilon_j\le z_j^2/4+\epsilon_j^2$ gives
+\[
+ z_j(y_j-1)\le(s-2)z_j+z_jy_j/4+\epsilon_j^2
+ \quad\Longrightarrow\quad
+ 3z_j(y_j-1)\le(4s-7)z_j+4\epsilon_j^2 .
+\]
+Each ordinary row $x$ meets at most $s-1+\epsilon'_x$ nonfull columns,
+where $\epsilon'_x$ is the dual of $\epsilon_j$. Hence
+$\sum_{j\ {\rm nonfull}}z_j\le(s-1)a'+\sqrt{a'V_0}$.
+
+By minimality, $a'p_i\le\sum_{x\in A}p_x\le qK/2+3V/2$ by
+\eqref{chargefull}. Also $\sqrt{a'V_0}\le qs$. Adding the counts,
+using $a'\le5q/6$ and writing $v_+=\max\{v,0\}$ gives
+\[
+ d(d-u)<a'd\le qK/2+\tfrac{17}6 V+\tfrac{(4s-7)_+}{18}q(11s-5).
+\]
+By \eqref{variance2} we can replace $V$ by $V_0$ and $d(d-u)$ by $d^2$
+since $17q/6>d$. But $V_0\le10qK/9$ and
+$d^2/q\ge25K/4+5/3-35s/9$. This would give
+\[
+ 281s^2-420s+180\le6(4s-7)_+(11s-5).
+\]
+The left side is positive for $s\ge1$, and subtracting the right side
+when $4s\ge7$ gives $17s^2+162s-30>0$. This proves the claim.
+
+\subsection*{Reconstructing the plane}
+Apply Lemma~4 to the rows in $P_0$,
+keeping all columns. This discards $b+|E|<5K/2<q+1$ rows from the
+target plane. Full rows in $P_0$ meet every other retained row, and
+each column contains more than $11q/18-|E|>0$ such full rows.
+The intact columns are test columns, since they lose no incidences.
+There are at least $8q^2/9$ full columns by the dual bound on $a$,
+hence at least $8q^2/9-(q+1)|E|>K(q+1)$ intact ones. Thus one avoids
+all rows of defect at least two. Through each such row in $P_0$
+there are more than $4q/9>K$ intact columns, of which each other
+row excludes at most one. This proves conditions 1 and 2. The claim
+just proved gives condition 3.
+
+To restore $E$, regard the columns of the resulting plane as points
+and the rows as lines. Each discarded row has at least $q-u\ge q-K$
+marks. All lines joining pairs of its points must be among the
+$b+|E|<q-K$ added lines, by rectangle-freeness. Thus these points
+are collinear as in Section~\ref{above}. Two discarded rows assigned the same line
+would share at least $2(q-K)-(q+1)>1$ points. The assignments are
+therefore forced and distinct, proving unique completion. \hfill$\square$
+
+When planes of order $q$ exist, write $I_q(b,c)$ for the largest number
+of incidences of $b$ points and $c$ lines in any such plane.
+
+\textbf{Corollary 6.}
+\emph{For integers $q\ge2$ and $0\le b,c\le\sqrt q/3$,}
+\[
+ z(N-b,N-c)\le(q+1)(N-b-c)+z(b,c).
+\]
+\emph{If a plane of order $q$ exists, the exact value is
+$(q+1)(N-b-c)+I_q(b,c)$ and every extremal array is obtained by a
+deletion realising $I_q(b,c)$. If no plane of order $q$ exists,}
+\[
+ (q+1)(N-b-c)-z(N-b,N-c)>q/9-\max\{b,c\}^2.
+\]
+
+\emph{Proof.}
+Write $B=(q+1)(N-b-c)$.
+Any array with at least $B$ marks completes by Theorem~5 with $t=0$.
+Its retained submatrix in the plane has $B+e$ incidences, where
+$e\le I_q(b,c)\le z(b,c)$ counts incidences among the omitted vertices.
+A deletion realising $I_q(b,c)$ attains $B+I_q(b,c)$, so every extremal
+array retains all these incidences. If no plane exists, Theorem~5
+with $t=\lfloor q/9\rfloor-\max\{b,c\}^2$ gives the stated gap. \hfill$\square$
+
+\textbf{Eight and eleven deletions.}
+Take $b=c=r$. For $r=8$, $q\ge576$ and for $r=11$, $q\ge1089$,
+Corollary~6 gives an excess of at most $24$ and $39$, respectively,
+over $(q+1)(N-2r)$. Both bounds are attained over sufficiently large
+powers of three. In $\PG(2,3)$ take the four points of a line and one
+point off it, together with the line and the four joins to the last point.
+Delete this configuration for $r=8$. For $r=11$ delete two points and
+two lines with three mutual incidences. The remaining squares have
+$52-40+12=24=z(8)$ and $52-16+3=39=z(11)$ marks
+\cite[Table~1]{DDR}. Embedding them in $\PG(2,3^i)$ proves equality
+for eight deletions when $i\ge6$ and for eleven when $i\ge7$.
+
+\section{Limits of completion and further questions}\label{limits}
+\paragraph{How far does completion hold?}
+Take lines as rows and points as columns. Delete $b$ lines and $c+1$
+points with $e$ mutual incidences from a plane of order $q$. There remain
+\[
+ E=q(N-b)+q^2-(q+1)c-b+e
+\]
+marks. If $E>q(N-b)$, some row is full. Appending a column with a
+single mark in that row gives a rectangle-free $(N-b)\times(N-c)$ array
+with
+\[
+ (q+1)(N-b-c)+e-q
+\]
+marks. Its row of degree $q+2$ precludes completion.
+
+We can keep all degrees at most $q+1$ and obtain the same count by
+adapting a construction of Stinson \cite[Lemma~3.2]{Stinson}.
+Suppose $b\le q$ and
+\begin{equation}\label{switch}
+ (q+1)c+b-e<q^2-q.
+\end{equation}
+Then $E>q(N-b)+q$, so at least $q+1$ rows are full. A deleted point
+lies on some retained line $R$, which now has at most $q$ points.
+Every full row meets $R$, so two full rows $L,K$ meet $R$ at the
+same point $x$. Erase $x$ from $L$ and append a column marked only
+in $L$ and $R$. This adds one mark in total and creates no rectangle,
+since $L$ and $R$ have lost their only common point. Now $L$ and $K$
+are full and disjoint, ruling out every completion.
+
+\textit{Every split of $q$.}
+For $q\ge3$ and $b+c+t=q$ with $b,c,t\ge0$, we may take $b\ge c$
+by transposition. Delete $b$ lines through one point, that point and
+$c$ further points on the first deleted line. If $b=0$, delete just
+one point. Then $e=b+c$, and \eqref{switch} holds since $c\le q-2$.
+The resulting array has $(q+1)(N-b-c)-t$ marks. Thus Theorem~3 is
+sharp even with the degree restriction for $q^2+1\le m\le N$.
+
+\textit{A triangle.}
+For $q\ge6$, delete the three sides and three vertices of a triangle.
+Here $b=3$, $c=2$, $e=6$ and \eqref{switch} holds. Taking $t=q-6$
+shows that $b+c+t<q$ alone does not suffice for completion.
+
+\textit{Square arrays.}
+For $q=s^3$ with $s$ a prime power, in $\PG(2,s)\subset\PG(2,q)$ choose $s-1$ points
+on a line and one point off it. Take that line and the $s-1$ joins to
+the last point. The complementary block in $\PG(2,s)$ has side $s^2+1$
+and $(s+1)(s^2-s+1)+3(s-1)=q+3s-2$ incidences. Omit a row of minimum
+degree from this block. Its degree is at most $s$, since
+$q+3s-2<(s+1)(s^2+1)$. Now $b=c=s^2=q^{2/3}$ and $e\ge q+2s-2$,
+so \eqref{switch} follows from $s^5(s-1)>2s^2-2s+2$.
+The array exceeds the baseline $(q+1)(N-b-c)$ by at least $2s-2$ marks.
+
+\paragraph{Two nested subplanes.}
+For a prime power $v$ put
+\[
+ q=v^6,\quad \ell=\lfloor(v-1)/2\rfloor,\quad d=v^4-\ell.
+\]
+There is a rectangle-free square of side $N-d$ with all degrees at
+most $q+1$ and more than $(q+1)(N-2d)$ marks that admits no completion.
+
+Indeed, in $\PG(2,v)\subset\PG(2,v^2)\subset\PG(2,q)$ start with a
+set of $v-\ell$ collinear points and one point off their line.
+That line and the joins to the last point give $3(v-\ell)$ incidences. Take its complement in the first plane, then the complement
+of the resulting block in the second. The successive side lengths are
+$v^2+\ell$ and $d+1$. Applying the deletion formula twice gives
+\[
+ w=q+v^3+v-\ell(2v^2-2v+3)>q+v^2+1
+\]
+incidences, since $2\ell\le v-1$. Also
+$w<(d+1)(v^2+1)$, so omitting a row of minimum degree leaves $e>q+1$
+incidences. Use \eqref{switch} with $b=c=d$, since $(q+2)d<q^2$.
+
+Do extremal arrays at these sizes always complete? Does completion
+hold for $b=c=o(q^{2/3})$ and $t=o(q)$?
+
+\paragraph{Formal verification.}
+The Lean 4.37.0 companion proves the bounds, the characterisations of
+equality, the uniqueness statements and the counterexamples. It also
+proves the obstruction for $q\equiv6\pmod{36}$ by a character sum.
+The file \texttt{LEAN.md} gives the precise scope and build instructions.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{BR} R.~H.~Bruck and H.~J.~Ryser,
+\href{https://doi.org/10.4153/CJM-1949-009-2}{The nonexistence of certain finite projective planes},
+Canadian Journal of Mathematics \textbf{1} (1949), 88--93.
+\bibitem{DHS} G.~Damásdi, T.~Héger and T.~Szőnyi,
+\href{https://real.mtak.hu/13977/1/DHSzFIN.pdf}{The Zarankiewicz problem, cages, and geometries},
+Ann. Univ. Sci. Budapest. Eötvös Sect. Math. \textbf{56} (2013), 3--37.
+\bibitem{dBE} N.~G.~de Bruijn and P.~Erdős,
+\href{https://www.renyi.hu/~p_erdos/1948-01.pdf}{On a combinatorial problem},
+Indagationes Mathematicae \textbf{10} (1948), 421--423.
+\bibitem{DDR} J.~Dybizbański, T.~Dzido and S.~Radziszowski,
+\href{https://www.cs.rit.edu/~spr/PUBL/zr14.pdf\#page=7}{On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral},
+Ars Combinatoria \textbf{119} (2015), 275--287.
+\bibitem{Stinson} D.~R.~Stinson,
+\href{https://doi.org/10.1017/S1446788700021728}{Pair-packings and projective planes},
+Journal of the Australian Mathematical Society (Series A) \textbf{37} (1984), 27--38.
+\end{thebibliography}
+\end{document}

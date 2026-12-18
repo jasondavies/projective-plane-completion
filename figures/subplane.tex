@@ -1,0 +1,33 @@
+\documentclass[border=2pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\path[use as bounding box] (0,0) rectangle (444,240);
+\node[heading,anchor=west] at (4,7) {(a)\quad Plane of order four};
+\node[heading,anchor=west] at (254,7) {(b)\quad After replacement};
+% The same seven point labels come first in both panels.
+\node[minor] at (35.5,23) {7 points};
+\node[minor] at (130,23) {14 other points};
+\node[minor] at (285.5,23) {7 points};
+\node[minor] at (380,23) {14 other points};
+\fill[pale] (4,32) rectangle ++(63,189);
+\fill[pale] (254,86) rectangle ++(63,135);
+\fill[apricot] (4,32) rectangle ++(189,63);
+\fill[apricot] (254,86) rectangle ++(189,9);
+\fill[restore!12] (4,32) rectangle ++(63,63);
+\fill[restore!12] (254,86) rectangle ++(63,9);
+\draw[boxline] (4,32) rectangle ++(189,189);
+\draw[boxline] (254,86) rectangle ++(189,135);
+\draw[boxline] (67,32) -- (67,221);
+\draw[boxline] (317,86) -- (317,221);
+\draw[boxline] (4,95) -- (193,95);
+\draw[boxline] (254,95) -- (443,95);
+\input{subplane-data}
+\draw[restore,line width=.9pt,->] (198,65) -- (249,90.5);
+\node[align=center,text=restore] at (348,54) {One row on the seven points\\of the subplane};
+\draw[restore,->,line width=.75pt] (336,68) -- (308,81);
+\node[minor,align=center] at (223,153) {14 rows\\retained};
+\node at (98.5,234) {$21\cdot 5=105$ marks};
+\node at (348.5,234) {$14\cdot 5+7=77$ marks};
+\end{tikzpicture}
+\end{document}

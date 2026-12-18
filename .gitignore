@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.venv/
+build/

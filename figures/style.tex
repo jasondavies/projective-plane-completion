@@ -1,0 +1,18 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=.96]{tgheros}
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{007B76}
+\definecolor{restore}{HTML}{B14C17}
+\definecolor{quiet}{HTML}{475D6B}
+\definecolor{rule}{HTML}{B9C9CE}
+\definecolor{pale}{HTML}{EBF3F4}
+\definecolor{apricot}{HTML}{FAECE1}
+\tikzset{diagram/.style={x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,
+    font=\sffamily\fontsize{9}{11}\selectfont,text=ink,draw=ink,line join=round},
+  heading/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  minor/.style={font=\sffamily\fontsize{8.5}{10}\selectfont,text=quiet},
+  cross/.style={cross out,draw=restore,minimum size=5.4pt,line width=1.45pt},
+  boxline/.style={draw=rule,line width=.45pt}}
