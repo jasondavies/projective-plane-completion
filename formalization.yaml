@@ -5,13 +5,12 @@ project:
   name: "Completing rectangle-free arrays to projective planes"
   description: >-
     Let N = q²+q+1. A rectangle-free array on m rows and N columns has at most
-    qm+max(m,q²+1) marks for q ≥ 2 and 1 ≤ m ≤ N. This answers Question 3.13 of Damásdi,
-    Héger and Szőnyi. Above qm+q²+1 marks there is a unique completion to a projective
-    plane. Below q² rows we characterise equality for m ≥ 2 by the existence of a
-    subplane. With b rows and c columns missing we prove a further unique completion
-    theorem allowing a deficit of t marks when 9(max(b,c)²+t) ≤ q. It yields an exact
-    formula in terms of incidence blocks when a plane exists. We also construct arrays
-    that admit no completion.
+    qm+max(m,q²+1) marks for q ≥ 2 and 1 ≤ m ≤ N. Above qm+q²+1 marks there is a unique
+    completion to a projective plane. Below q² rows we characterise equality for m ≥ 2
+    by the existence of a subplane. With b rows and c columns missing we prove a further
+    unique completion theorem allowing a deficit of t marks when 9(max(b,c)²+t) ≤ q.
+    It yields an exact formula in terms of incidence blocks when a plane exists. We also
+    construct arrays that admit no completion.
   authors: ["Jason Davies"]
   responsible_maintainers: ["Jason Davies"]
   license: "Apache-2.0"
@@ -41,6 +40,40 @@ sources:
     location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 56 (2013), 3–37"
     note: >-
       Question 3.13 asks about m = q²+1. Theorem 3.11 gives an earlier bound near N.
+  - title: "Rectangle-free matrices with fifty rows"
+    authors: ["Y. Shmalo"]
+    type: preprint
+    relationship: background
+    id: "doi:10.5281/zenodo.24645933"
+    location: "Theorems A and D"
+    note: >-
+      Shmalo proved z(50,57) = 400 and restricted the row degrees of a possible
+      counterexample to Question 3.13 with one extra mark.
+  - title: "A rectangle-free bound by column-local deletion"
+    authors: ["J. Ahluwalia"]
+    type: preprint
+    relationship: independently-proves
+    id: "doi:10.5281/zenodo.25212093"
+    location: "Version 1.0.2, Theorem 1 and Corollary 2"
+    note: >-
+      Ahluwalia settled Question 3.13 for q ≥ 5 and proved the bound for q²+1 ≤ m ≤ N.
+      Our proof covers q ≥ 2 and 1 ≤ m ≤ N.
+  - title: "The Zarankiewicz number z(44;2) equals 302"
+    authors: ["Y. Yan"]
+    type: preprint
+    relationship: background
+    id: "doi:10.5281/zenodo.23489149"
+    location: "Lemma 4.2"
+    note: "The rectangular bound at m = q² for q = 6."
+  - title: "Exact Zarankiewicz numbers one above three plane orders"
+    authors: ["Y. Yan"]
+    type: preprint
+    relationship: background
+    id: "doi:10.5281/zenodo.23292090"
+    location: "Theorem 1.1(b) and Proposition 4.2"
+    note: >-
+      Yan proved the rectangular bound at m = q² for q = 7, 8, 9.
+      Theorem 1 of our paper supplies the general rectangular hypothesis.
   - title: "Pair-packings and projective planes"
     authors: ["D. R. Stinson"]
     type: article
@@ -77,6 +110,11 @@ sources:
       proves the two small upper bounds directly.
 
 related_formalizations:
+  - id: "https://github.com/ahluwalij/dhs-q313-lean/tree/v1.0.2"
+    relationship: independent
+    note: >-
+      Ahluwalia's DHS.allOrders proves the upper bound with m = q²+1 for q ≥ 5.
+      PlaneCompletion.OneSide.boundaryBound proves it for q ≥ 2.
   - id: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄"
     relationship: other
     note: >-

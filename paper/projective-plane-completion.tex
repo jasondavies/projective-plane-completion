@@ -31,13 +31,12 @@
 \widowpenalty=10000
 \maketitle
 \begin{abstract}
-For $N=q^2+q+1$ we study the maximum number $z(m,N)$ of marks
-in an $m\times N$ array with no marked rectangle. We prove
-$z(m,N)\le qm+\max\{m,q^2+1\}$ for $q\ge2$ and $1\le m\le N$,
-answering Question~3.13 of Damásdi, Héger and Szőnyi.
-Every array with more than $qm+q^2+1$ marks completes uniquely to
-a projective plane of order $q$. For $2\le m<q^2$, equality at this
-threshold occurs precisely when $m=q^2+1-\sqrt q$ and a plane of
+Let $q\ge2$ be an integer, $N=q^2+q+1$ and $1\le m\le N$.
+Every rectangle-free $m\times N$ array with more than $qm+q^2+1$
+marks completes uniquely to a projective plane of order $q$.
+The maximum number $z(m,N)$ of marks satisfies
+$z(m,N)\le qm+\max\{m,q^2+1\}$.
+For $2\le m<q^2$, equality holds precisely when $m=q^2+1-\sqrt q$ and a plane of
 order $q$ contains a subplane of order $\sqrt q$.
 We also prove unique completion with both rows and columns missing.
 When a plane of order $q$ exists and $b,c\le\sqrt q/3$, this determines
@@ -59,13 +58,21 @@ preserving its marks and allowing new marks even in old cells.
 Uniqueness allows relabelling the new rows and columns.
 We ask how many marks force such a completion.
 
-View the $N$ columns as points and each row as a set of points.
-Damásdi, Héger and Szőnyi \cite[Theorem~3.11]{DHS} proved
-$z(m,N)\le(q+1)m$ for $q\ge15$ and $m\ge N-q/2$, with $m\le N$.
-They asked whether the bound holds at $m=q^2+1$ for all large $q$
-\cite[Question~3.13]{DHS}. We answer this for every $q\ge2$.
-One row earlier, their affine-plane construction is already optimal
-whenever a plane of order $q$ exists.
+Damásdi, Héger and Szőnyi \cite[Theorem~3.11 and Question~3.13]{DHS}
+proved $z(m,N)\le(q+1)m$ for $q\ge15$ and $N-q/2\le m\le N$
+and asked whether this holds at $m=q^2+1$ for all large $q$.
+Shmalo \cite[Theorems~A and~D]{Shmalo50} proved $z(50,57)=400$, the
+case $q=7$. He also showed that for $q\ge3$ a counterexample with
+one extra mark would need at least two rows of degree above $q+1$
+and at least two below it. Ahluwalia
+\cite[Theorem~1 and Corollary~2]{Ahluwalia} settled the question for
+all $q\ge5$, obtaining the bound throughout $q^2+1\le m\le N$.
+
+We give a single proof for all $q\ge2$ and $1\le m\le N$.
+At $m=q^2$ our bound verifies
+the rectangular hypothesis of Yan \cite[Theorem~1.1(b)]{Yan789}.
+Yan proved this case for $q=6$ \cite[Lemma~4.2]{Yan6} and
+$q=7,8,9$ \cite[Proposition~4.2]{Yan789}.
 
 Put $T_m=qm+q^2+1$. At $m=q^2+1$ this equals the plane count $(q+1)m$.
 
@@ -86,6 +93,7 @@ Above $T_m$ the array determines a unique plane (Theorem~3).
 Sections~\ref{criterion}--\ref{limits} allow both rows and columns to be missing.
 
 \emph{Proof.}
+View the columns as points and each row as a set of points.
 Call a row \emph{short} if it has at most $q$ marks and \emph{heavy}
 otherwise. A heavy row is \emph{full} at $q+1$ marks and \emph{long}
 above $q+1$. We show that above $T_m$ there are more than $q^2+1$
@@ -899,10 +907,8 @@ The array exceeds the baseline $(q+1)(N-b-c)$ by at least $2s-2$ marks.
 
 \newpage
 \paragraph{Two nested subplanes.}
-For a prime power $v$ put
-\[
- q=v^6,\quad \ell=\lfloor(v-1)/2\rfloor,\quad d=v^4-\ell.
-\]
+For a prime power $v$ put $q=v^6$, $\ell=\lfloor(v-1)/2\rfloor$
+and $d=v^4-\ell$.
 There is a rectangle-free square of side $N-d$ with all degrees at
 most $q+1$ and more than $(q+1)(N-2d)$ marks that admits no completion.
 
@@ -932,25 +938,26 @@ with $b=c=d$, since $(q+2)d<q^2$.
 Do extremal arrays at these sizes always complete? Does completion
 hold for $b=c=o(q^{2/3})$ and $t=o(q)$?
 
-\paragraph{Related work.}
-The companion paper \cite[Proposition~7 and the following construction]{Davies}
-uses these two blocks to show the limits
-of bounding colour classes separately. It also gives a direct proof of
-a special case of Lemma~4 for square arrays with degrees $q$ and $q+1$.
+\textbf{Related work.}
+The companion paper \cite[Section~7]{Davies} uses these blocks to
+show the limits of counting colour classes separately. It also gives
+a direct proof of a special case of Lemma~4 for square arrays with
+degrees $q$ and $q+1$.
 
-\paragraph{Formal verification.}
-The Lean 4.37.0 formalisation proves the bounds, the characterisations of
-equality, the uniqueness statements and the counterexamples. It also
-proves the obstruction for $q\equiv6\pmod{36}$ by a character sum.
-The proofs, computational checks and build instructions are available at
-\url{https://github.com/jasondavies/projection-plane-completion}.
+\textbf{Formal verification.}
+The Lean 4.37.0 proofs cover the bounds, equality cases, uniqueness
+and counterexamples. They include a character sum proof for $q\equiv6\pmod{36}$.
+The code is at \url{https://github.com/jasondavies/projective-plane-completion}.
 
-\paragraph{Use of AI.}
+\textbf{Use of AI.}
 Jason Davies initiated and directed the investigation. OpenAI's Codex
 assisted with the mathematics, the Lean proofs and the preparation
 and revision of this manuscript.
 
-\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Ahluwalia} J.~Ahluwalia,
+\href{https://doi.org/10.5281/zenodo.25212093}{A rectangle-free bound by column-local deletion},
+preprint and Lean formalisation, Zenodo, v1.0.2 (14 December 2026).
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser,
 \href{https://doi.org/10.4153/CJM-1949-009-2}{The nonexistence of certain finite projective planes},
 Canadian Journal of Mathematics \textbf{1} (1949), 88--93.
@@ -958,16 +965,25 @@ Canadian Journal of Mathematics \textbf{1} (1949), 88--93.
 \href{https://real.mtak.hu/13977/1/DHSzFIN.pdf}{The Zarankiewicz problem, cages, and geometries},
 Ann. Univ. Sci. Budapest. Eötvös Sect. Math. \textbf{56} (2013), 3--37.
 \bibitem{Davies} J.~Davies,
-\emph{Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for $C_4$},
-companion manuscript.
+\href{https://hexagonmath.org/2612.04024}{Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for $C_4$},
+Hexagon 2612.04024 (2026).
 \bibitem{dBE} N.~G.~de Bruijn and P.~Erdős,
 \href{https://www.renyi.hu/~p_erdos/1948-01.pdf}{On a combinatorial problem},
 Indagationes Mathematicae \textbf{10} (1948), 421--423.
 \bibitem{DDR} J.~Dybizbański, T.~Dzido and S.~Radziszowski,
 \href{https://www.cs.rit.edu/~spr/PUBL/zr14.pdf\#page=7}{On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral},
 Ars Combinatoria \textbf{119} (2015), 275--287.
+\bibitem{Shmalo50} Y.~Shmalo,
+\href{https://doi.org/10.5281/zenodo.24645933}{Rectangle-free matrices with fifty rows},
+Zenodo preprint (29 November 2026).
 \bibitem{Stinson} D.~R.~Stinson,
 \href{https://doi.org/10.1017/S1446788700021728}{Pair-packings and projective planes},
 Journal of the Australian Mathematical Society (Series A) \textbf{37} (1984), 27--38.
+\bibitem{Yan789} Y.~Yan,
+\href{https://doi.org/10.5281/zenodo.23292090}{Exact Zarankiewicz numbers one above three plane orders},
+Zenodo (11 October 2026).
+\bibitem{Yan6} Y.~Yan,
+\href{https://doi.org/10.5281/zenodo.23489149}{The Zarankiewicz number $z(44;2)$ equals $302$},
+Zenodo (20 October 2026).
 \end{thebibliography}
 \end{document}

@@ -14,8 +14,12 @@ put $N=q^2+q+1$ and $T_m=qm+q^2+1$. For $1\le m\le N$ we prove
 
 $$z(m,N)\le\max\{(q+1)m,T_m\}.$$
 
-At $m=q^2+1$ the two counts agree, so the bound answers
-[Question 3.13 of Damásdi, Héger and Szőnyi](https://real.mtak.hu/13977/1/DHSzFIN.pdf#page=15).
+[Damásdi, Héger and Szőnyi asked](https://real.mtak.hu/13977/1/DHSzFIN.pdf#page=15)
+whether this bound holds for large $q$ at $m=q^2+1$, where the two counts agree.
+[Shmalo](https://doi.org/10.5281/zenodo.24645933) proved $z(50,57)=400$
+at $q=7$. [Ahluwalia](https://doi.org/10.5281/zenodo.25212093) settled
+the question for $q\ge5$ and obtained the bound for $q^2+1\le m\le N$.
+Our proof covers all $1\le m\le N$ and $q\ge2$.
 
 **More than $T_m$ marks force a unique completion** to a projective plane
 of order $q$, up to relabelling the added points and lines. At exactly

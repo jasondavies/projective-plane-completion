@@ -36,6 +36,13 @@ total length. [RowExcess.lean](PlaneCompletion/RowExcess.lean) deduces
 that more than q²+1 rows are heavy. [ShortRows.lean](PlaneCompletion/ShortRows.lean)
 shows that each heavy row is full and bounds the defects of the short rows.
 
+At m = q²+1, `OneSide.boundaryBound` recovers the bound proved for
+q ≥ 5 in [Ahluwalia’s `DHS.allOrders`](https://github.com/ahluwalij/dhs-q313-lean/blob/v1.0.2/lean/AllOrders.lean).
+The two Lean proofs are independent. At m = q², `OneSide.smallBound`
+gives the rectangular bound that Yan proved for
+[q = 6](https://doi.org/10.5281/zenodo.23489149) and
+[q = 7, 8, 9](https://doi.org/10.5281/zenodo.23292090).
+
 ## Section 2. Equality and subplanes
 
 For a family of lines, the defect of a point is q+1 minus the number

@@ -10,8 +10,9 @@ public import Mathlib.Algebra.IsPrimePow
 # Completing rectangle-free arrays to projective planes
 
 We study rectangle-free arrays with all or almost all columns of a plane.
-The upper bound with all columns retained answers Question 3.13 of Damásdi, Héger
-and Szőnyi. The later statements cover unique completion and counterexamples.
+At m = q²+1 we recover the bound in Question 3.13 of Damásdi, Héger and Szőnyi,
+proved for q ≥ 5 by Ahluwalia (doi:10.5281/zenodo.25212093).
+The later statements cover unique completion and counterexamples.
 
 This module states the selected results independently of the proof library.
 Each theorem has a deliberate placeholder. Solution imports the proofs of the
